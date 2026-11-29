@@ -17,6 +17,7 @@ import Onboarding from "./pages/Onboarding";
 import Plan from "./pages/Plan";
 import Log from "./pages/Log";
 import NotFound from "./pages/NotFound";
+import Accessibility from "./pages/Accessibility";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/trainers/:id" element={<TrainerDetail />} />
         <Route path="/services" element={<Services />} />
         <Route path="/services/:id" element={<ServiceDetail />} />
+        <Route path="/accessibility" element={<Accessibility />} />
 
         {/* Logged-in users only */}
         <Route element={<ProtectedRoute />}>
