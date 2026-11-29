@@ -10,11 +10,17 @@ async function register(req, res, next) {
     if (!name || !email || !password) {
       throw new AppError("Name, email and password are required", 400);
     }
+    if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string") {
+      throw new AppError("Name, email and password must be text", 400);
+    }
     if (!EMAIL_PATTERN.test(email)) {
       throw new AppError("Please enter a valid email", 400);
     }
     if (password.length < 8) {
       throw new AppError("Password must be at least 8 characters", 400);
+    }
+    if (password.length > 128) {
+      throw new AppError("Password must be 128 characters or fewer", 400);
     }
     // Nobody can sign themselves up as an admin
     if (!["client", "trainer"].includes(role)) {
@@ -33,6 +39,9 @@ async function login(req, res, next) {
     const { email, password } = req.body;
     if (!email || !password) {
       throw new AppError("Email and password are required", 400);
+    }
+    if (typeof email !== "string" || typeof password !== "string") {
+      throw new AppError("Email and password must be text", 400);
     }
     const result = await authService.loginUser({ email, password });
     res.json(result);
