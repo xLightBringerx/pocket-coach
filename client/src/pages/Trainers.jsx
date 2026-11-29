@@ -19,6 +19,7 @@ export default function Trainers() {
       <p className="muted">Local trainers, filtered by what you're training for.</p>
 
       <GoalFilter value={goal} onChange={handleGoalChange} />
+      <h2 className="visually-hidden">Trainer results</h2>
 
       {loading && <p className="page-message">Loading trainers...</p>}
       {error && <p className="alert alert-error" role="alert">{error}</p>}

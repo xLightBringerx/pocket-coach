@@ -12,7 +12,7 @@ export default function UpcomingBookings() {
 
   return (
     <div className="card">
-      <h3>Upcoming sessions</h3>
+      <h2 className="card-title">Upcoming sessions</h2>
       {loading && <p className="muted">Loading...</p>}
       {error && <p className="alert alert-error" role="alert">{error}</p>}
 

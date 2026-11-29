@@ -43,7 +43,7 @@ export default function ServiceDetail() {
 
           {service.goals.length > 0 && (
             <>
-              <h3>Good for</h3>
+              <h2 className="card-title">Good for</h2>
               <div className="badge-row">
                 {service.goals.map((goal) => (
                   <span key={goal} className="badge">

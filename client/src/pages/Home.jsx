@@ -43,7 +43,7 @@ export default function Home() {
       <section className="card-grid">
         {FEATURES.map((feature) => (
           <div className="card" key={feature.title}>
-            <h3>{feature.title}</h3>
+            <h2 className="card-title">{feature.title}</h2>
             <p className="muted">{feature.text}</p>
           </div>
         ))}

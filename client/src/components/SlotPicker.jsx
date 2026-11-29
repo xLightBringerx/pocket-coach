@@ -17,7 +17,7 @@ export default function SlotPicker({ serviceId, excludeBooking = "", date, onDat
     <div className="slot-picker">
       <label>
         Date
-        <input type="date" value={date} min={todayString()} onChange={handleDateChange} required />
+      <input type="date" name="date" value={date} min={todayString()} onChange={handleDateChange} required />
       </label>
 
       {date && (

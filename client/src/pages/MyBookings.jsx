@@ -52,14 +52,28 @@ export default function MyBookings() {
       {location.state?.message && <p className="alert alert-success" role="status">{location.state.message}</p>}
       {actionError && <p className="alert alert-error" role="alert">{actionError}</p>}
 
-      <div className="chip-row" role="tablist">
-        <button className={tab === "upcoming" ? "chip active" : "chip"} onClick={() => setTab("upcoming")}>
+      <div className="chip-row" role="group" aria-label="Show bookings">
+        <button
+          type="button"
+          className={tab === "upcoming" ? "chip active" : "chip"}
+          aria-pressed={tab === "upcoming"}
+          onClick={() => setTab("upcoming")}
+        >
           Upcoming ({upcoming.length})
         </button>
-        <button className={tab === "past" ? "chip active" : "chip"} onClick={() => setTab("past")}>
+        <button
+          type="button"
+          className={tab === "past" ? "chip active" : "chip"}
+          aria-pressed={tab === "past"}
+          onClick={() => setTab("past")}
+        >
           Past and cancelled ({past.length})
         </button>
       </div>
+
+      <h2 className="visually-hidden">
+        {tab === "upcoming" ? "Upcoming bookings" : "Past and cancelled bookings"}
+      </h2>
 
       {loading && <p className="page-message">Loading bookings...</p>}
       {error && <p className="alert alert-error" role="alert">{error}</p>}

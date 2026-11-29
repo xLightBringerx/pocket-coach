@@ -63,6 +63,7 @@ export default function BookService() {
           <label>
             Notes for your trainer (optional)
             <textarea
+              name="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               maxLength={500}
@@ -76,7 +77,7 @@ export default function BookService() {
         </form>
 
         <aside className="card booking-box">
-          <h3>{service.title}</h3>
+          <h2 className="card-title">{service.title}</h2>
           <p className="muted">with {service.trainer.user.name}</p>
           <p className="price">{formatPrice(service.price)}</p>
           <p className="muted">

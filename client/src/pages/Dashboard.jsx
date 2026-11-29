@@ -17,7 +17,7 @@ export default function Dashboard() {
       <div className="card-grid">
         {isClient && !user.onboardingComplete && (
           <div className="card">
-            <h3>Set up your profile</h3>
+            <h2 className="card-title">Set up your profile</h2>
             <p className="muted">Answer a few questions so your AI coach can build your plan.</p>
             <Link to="/onboarding" className="btn btn-primary">
               Get started
@@ -30,14 +30,14 @@ export default function Dashboard() {
         {isClient && user.onboardingComplete && (
           <>
             <div className="card">
-              <h3>This week's plan</h3>
+              <h2 className="card-title">This week's plan</h2>
               <p className="muted">Your AI workout and nutrition plan, plus your weekly check-in.</p>
               <Link to="/plan" className="btn btn-outline">
                 View my plan
               </Link>
             </div>
             <div className="card">
-              <h3>Today's log</h3>
+              <h2 className="card-title">Today's log</h2>
               <p className="muted">Tick off today's exercises and log what you ate.</p>
               <Link to="/log" className="btn btn-primary">
                 Log today

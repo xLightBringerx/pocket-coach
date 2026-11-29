@@ -31,7 +31,7 @@ export default function Services() {
       <div className="filters">
         <label>
           Category
-          <select value={category} onChange={(e) => updateFilter("category", e.target.value)}>
+          <select name="category" value={category} onChange={(e) => updateFilter("category", e.target.value)}>
             <option value="">All categories</option>
             {categories?.map((c) => (
               <option key={c._id} value={c._id}>
@@ -43,6 +43,7 @@ export default function Services() {
       </div>
 
       <GoalFilter value={goal} onChange={(newGoal) => updateFilter("goal", newGoal)} />
+      <h2 className="visually-hidden">Service results</h2>
 
       {loading && <p className="page-message">Loading services...</p>}
       {error && <p className="alert alert-error" role="alert">{error}</p>}
