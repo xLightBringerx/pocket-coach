@@ -24,7 +24,7 @@ export default function SlotPicker({ serviceId, excludeBooking = "", date, onDat
         <div>
           <p className="label-text">Available times</p>
           {loading && <p className="muted">Loading times...</p>}
-          {error && <p className="alert alert-error">{error}</p>}
+          {error && <p className="alert alert-error" role="alert">{error}</p>}
           {!loading && !error && slots.length === 0 && (
             <p className="muted">No open times that day. Try another date.</p>
           )}

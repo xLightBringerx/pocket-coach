@@ -52,7 +52,7 @@ export default function Plan() {
   }
 
   if (loading) return <p className="page-message">Loading your plan...</p>;
-  if (error) return <p className="alert alert-error">{error}</p>;
+  if (error) return <p className="alert alert-error" role="alert">{error}</p>;
 
   return (
     <>
@@ -76,8 +76,8 @@ export default function Plan() {
         )}
       </div>
 
-      {location.state?.message && <p className="alert alert-success">{location.state.message}</p>}
-      {generateError && <p className="alert alert-error">{generateError}</p>}
+      {location.state?.message && <p className="alert alert-success" role="status">{location.state.message}</p>}
+      {generateError && <p className="alert alert-error" role="alert">{generateError}</p>}
 
       {!plan ? (
         <div className="card page-message">

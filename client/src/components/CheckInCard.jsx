@@ -29,7 +29,7 @@ export default function CheckInCard({ plan, onUpdated }) {
         </button>
       </div>
 
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
       {running && <p className="muted">Your AI coach is reviewing your week. This takes 10 to 30 seconds.</p>}
 
       {!checkIn ? (

@@ -45,7 +45,7 @@ export default function Services() {
       <GoalFilter value={goal} onChange={(newGoal) => updateFilter("goal", newGoal)} />
 
       {loading && <p className="page-message">Loading services...</p>}
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
 
       {!loading && !error && services.length === 0 && (
         <p className="page-message">No services match those filters.</p>

@@ -39,7 +39,7 @@ export default function BookService() {
   }
 
   if (loading) return <p className="page-message">Loading...</p>;
-  if (loadError) return <p className="alert alert-error">{loadError}</p>;
+  if (loadError) return <p className="alert alert-error" role="alert">{loadError}</p>;
 
   return (
     <>
@@ -50,7 +50,7 @@ export default function BookService() {
       <div className="detail-grid">
         <form className="card booking-form" onSubmit={handleSubmit}>
           <h1>Book a session</h1>
-          {error && <p className="alert alert-error">{error}</p>}
+          {error && <p className="alert alert-error" role="alert">{error}</p>}
 
           <SlotPicker
             serviceId={service._id}

@@ -17,7 +17,7 @@ export default function TrainerDetail() {
         <Link to="/trainers" className="back-link">
           ← All trainers
         </Link>
-        <p className="alert alert-error">{error}</p>
+        <p className="alert alert-error" role="alert">{error}</p>
       </>
     );
   }

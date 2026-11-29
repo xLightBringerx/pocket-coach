@@ -58,8 +58,8 @@ export default function Account() {
 
       <section className="card plan-section">
         <h2>Profile photo</h2>
-        {message && <p className="alert alert-success">{message}</p>}
-        {error && <p className="alert alert-error">{error}</p>}
+        {message && <p className="alert alert-success" role="status">{message}</p>}
+        {error && <p className="alert alert-error" role="alert">{error}</p>}
 
         <div className="account-photo">
           <Avatar name={user.name} photo={user.photo} size="lg" />

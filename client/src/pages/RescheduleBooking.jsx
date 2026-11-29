@@ -33,7 +33,7 @@ export default function RescheduleBooking() {
   }
 
   if (loading) return <p className="page-message">Loading...</p>;
-  if (loadError) return <p className="alert alert-error">{loadError}</p>;
+  if (loadError) return <p className="alert alert-error" role="alert">{loadError}</p>;
 
   const booking = bookings.find((b) => b._id === id);
   if (!booking) {
@@ -56,7 +56,7 @@ export default function RescheduleBooking() {
           {booking.service.title} with {booking.trainer.user.name}. Currently {formatDate(booking.date)} at{" "}
           {formatTime(booking.startTime)}.
         </p>
-        {error && <p className="alert alert-error">{error}</p>}
+        {error && <p className="alert alert-error" role="alert">{error}</p>}
 
         <SlotPicker
           serviceId={booking.service._id}

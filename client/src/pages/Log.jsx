@@ -30,7 +30,7 @@ export default function Log() {
   const [busy, setBusy] = useState(false);
 
   if (planLoading) return <p className="page-message">Loading...</p>;
-  if (planError) return <p className="alert alert-error">{planError}</p>;
+  if (planError) return <p className="alert alert-error" role="alert">{planError}</p>;
 
   if (!plan) {
     return (
@@ -110,7 +110,7 @@ export default function Log() {
         ))}
       </div>
 
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
 
       <div className="detail-grid">
         <section className="card">

@@ -49,8 +49,8 @@ export default function MyBookings() {
     <>
       <h1>{user.role === "trainer" ? "Client bookings" : "My bookings"}</h1>
 
-      {location.state?.message && <p className="alert alert-success">{location.state.message}</p>}
-      {actionError && <p className="alert alert-error">{actionError}</p>}
+      {location.state?.message && <p className="alert alert-success" role="status">{location.state.message}</p>}
+      {actionError && <p className="alert alert-error" role="alert">{actionError}</p>}
 
       <div className="chip-row" role="tablist">
         <button className={tab === "upcoming" ? "chip active" : "chip"} onClick={() => setTab("upcoming")}>
@@ -62,7 +62,7 @@ export default function MyBookings() {
       </div>
 
       {loading && <p className="page-message">Loading bookings...</p>}
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
 
       {!loading && !error && shown.length === 0 && (
         <p className="page-message">

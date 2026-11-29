@@ -17,7 +17,7 @@ export default function ServiceDetail() {
         <Link to="/services" className="back-link">
           ← All services
         </Link>
-        <p className="alert alert-error">{error}</p>
+        <p className="alert alert-error" role="alert">{error}</p>
       </>
     );
   }

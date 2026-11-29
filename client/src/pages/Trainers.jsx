@@ -21,7 +21,7 @@ export default function Trainers() {
       <GoalFilter value={goal} onChange={handleGoalChange} />
 
       {loading && <p className="page-message">Loading trainers...</p>}
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
 
       {!loading && !error && trainers.length === 0 && (
         <p className="page-message">No trainers match that goal yet.</p>

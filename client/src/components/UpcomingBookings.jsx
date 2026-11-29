@@ -14,7 +14,7 @@ export default function UpcomingBookings() {
     <div className="card">
       <h3>Upcoming sessions</h3>
       {loading && <p className="muted">Loading...</p>}
-      {error && <p className="alert alert-error">{error}</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
 
       {!loading && !error && upcoming.length === 0 && <p className="muted">No upcoming sessions.</p>}
 

@@ -70,7 +70,7 @@ export default function Onboarding() {
       <form className="card auth-card onboarding-card" onSubmit={handleSubmit}>
         <h1>{user.onboardingComplete ? "Update your profile" : "Tell us about you"}</h1>
         <p className="muted">Your AI coach uses this to build your weekly workout and diet plan.</p>
-        {error && <p className="alert alert-error">{error}</p>}
+        {error && <p className="alert alert-error" role="alert">{error}</p>}
 
         <fieldset>
           <legend>Units</legend>

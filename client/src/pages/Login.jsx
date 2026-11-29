@@ -35,7 +35,7 @@ export default function Login() {
     <div className="auth-page">
       <form className="card auth-card" onSubmit={handleSubmit}>
         <h1>Log in</h1>
-        {error && <p className="alert alert-error">{error}</p>}
+        {error && <p className="alert alert-error" role="alert">{error}</p>}
 
         <label>
           Email
