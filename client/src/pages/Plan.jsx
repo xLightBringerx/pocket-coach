@@ -163,8 +163,14 @@ export default function Plan() {
                           {ex.sets} × {ex.reps}
                         </span>
                         <span className="muted small">{ex.restSec}s rest</span>
-                        <a href={ex.demoUrl} target="_blank" rel="noreferrer" className="small">
-                          Watch demo ↗
+                        <a
+                          href={ex.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="small"
+                          aria-label={`Watch a demo of ${ex.name} (opens in a new tab)`}
+                        >
+                          Watch demo <span aria-hidden="true">↗</span>
                         </a>
                       </li>
                     ))}
