@@ -5,7 +5,7 @@ const logSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     date: { type: String, required: true, match: [DATE_PATTERN, "Date must look like 2026-11-30"] },
-    type: { type: String, enum: ["workout", "meal"], required: true },
+    type: { type: String, enum: ["workout", "meal", "water"], required: true },
 
     // Workout entries: which exercise from the plan was done
     exerciseId: { type: String },
@@ -17,6 +17,9 @@ const logSchema = new mongoose.Schema(
     proteinG: { type: Number, min: 0, max: 400 },
     carbsG: { type: Number, min: 0, max: 800 },
     fatG: { type: Number, min: 0, max: 300 },
+
+    // Water entries
+    amountMl: { type: Number, min: 1, max: 2000 },
   },
   { timestamps: true }
 );

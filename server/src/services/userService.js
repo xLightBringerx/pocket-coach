@@ -1,7 +1,29 @@
 const AppError = require("../utils/AppError");
 const { feetInchesToCm, lbsToKg } = require("../utils/units");
+const { WEEK_DAYS } = require("../utils/constants");
 
-const REQUIRED_FIELDS = ["age", "experience", "goal", "daysPerWeek"];
+const REQUIRED_FIELDS = ["age", "experience", "goal"];
+
+// Check the chosen training days and put them in Monday-to-Sunday order
+function cleanTrainingDays(days) {
+  if (!Array.isArray(days) || days.length === 0) {
+    throw new AppError("Pick at least one training day, or let your coach pick", 400);
+  }
+  if (!days.every((day) => WEEK_DAYS.includes(day))) {
+    throw new AppError("Training days must be days of the week", 400);
+  }
+  return WEEK_DAYS.filter((day) => days.includes(day)); // also removes duplicates
+}
+
+// "Let my coach pick": the number of days is optional (blank = the coach decides)
+function coachDaysPerWeek(value) {
+  if (value === undefined || value === null || value === "") return undefined;
+  const days = Number(value);
+  if (!Number.isInteger(days) || days < 1 || days > 7) {
+    throw new AppError("Days per week must be from 1 to 7", 400);
+  }
+  return days;
+}
 
 async function updateMyProfile(user, body) {
   for (const field of REQUIRED_FIELDS) {
@@ -10,18 +32,32 @@ async function updateMyProfile(user, body) {
     }
   }
 
-  // Always store cm and kg, whichever units the user typed
+  // Height and weight are required: the coach needs them for the workouts and diet
   const units = body.units === "metric" ? "metric" : "imperial";
+  const missing = (value) => value === undefined || value === null || value === "";
+  const needed = units === "imperial" ? ["heightFt", "weightLbs"] : ["heightCm", "weightKg"];
+  if (needed.some((field) => missing(body[field]))) {
+    throw new AppError("Height and weight are required", 400);
+  }
+
+  // Always store cm and kg, whichever units the user typed
   let heightCm;
   let weightKg;
   if (units === "imperial") {
-    heightCm = feetInchesToCm(Number(body.heightFt), Number(body.heightIn || 0));
+    heightCm = feetInchesToCm(Number(body.heightFt), Number(body.heightIn) || 0);
     weightKg = lbsToKg(Number(body.weightLbs));
   } else {
     heightCm = Number(body.heightCm);
     weightKg = Number(body.weightKg);
   }
-  if (!heightCm || !weightKg) throw new AppError("Height and weight are required", 400);
+  if ([body.age, heightCm, weightKg].some((value) => Number.isNaN(Number(value)))) {
+    throw new AppError("Please enter numbers only", 400);
+  }
+
+  // Either the client picks their days, or the coach does
+  const coachPicksDays = body.coachPicksDays === true;
+  const trainingDays = coachPicksDays ? [] : cleanTrainingDays(body.trainingDays);
+  const daysPerWeek = coachPicksDays ? coachDaysPerWeek(body.daysPerWeek) : trainingDays.length;
 
   user.profile = {
     age: Number(body.age),
@@ -29,7 +65,9 @@ async function updateMyProfile(user, body) {
     weightKg,
     experience: body.experience,
     goal: body.goal,
-    daysPerWeek: Number(body.daysPerWeek),
+    daysPerWeek,
+    trainingDays,
+    coachPicksDays,
     dietPref: body.dietPref || "none",
     units,
   };

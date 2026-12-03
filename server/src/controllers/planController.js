@@ -1,4 +1,5 @@
 const planService = require("../services/planService");
+const { toPublicUser } = require("../services/authService");
 
 async function generate(req, res, next) {
   try {
@@ -20,8 +21,8 @@ async function getCurrent(req, res, next) {
 
 async function checkIn(req, res, next) {
   try {
-    const plan = await planService.runCheckIn(req.user);
-    res.json({ plan });
+    const { plan, user } = await planService.runCheckIn(req.user, req.body);
+    res.json({ plan, user: toPublicUser(user) });
   } catch (error) {
     next(error);
   }

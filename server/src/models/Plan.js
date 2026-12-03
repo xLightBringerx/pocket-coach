@@ -39,6 +39,12 @@ const checkInSchema = new mongoose.Schema(
     avgProteinG: Number,
     avgCarbsG: Number,
     avgFatG: Number,
+    waterDaysLogged: Number,
+    avgWaterMl: Number,
+    waterTargetMl: Number,
+    // Optional body stats the client entered at check-in (always kg)
+    weightKg: Number,
+    bodyFatPct: Number,
     createdAt: Date,
   },
   { _id: false }

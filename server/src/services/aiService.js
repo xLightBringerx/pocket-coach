@@ -44,6 +44,22 @@ async function callTool({ system, tool, content, maxTokens }) {
   return toolUse.input;
 }
 
+// How the client wants their training days handled
+function describeDays(profile) {
+  if (profile.coachPicksDays) {
+    const howMany = profile.daysPerWeek
+      ? `${profile.daysPerWeek} days a week`
+      : "choose how many days a week suits their goal and experience";
+    return `Training days: the client wants you to pick them (${howMany})`;
+  }
+  return [
+    `Training days per week: ${profile.daysPerWeek}`,
+    profile.trainingDays?.length ? `Available training days: ${profile.trainingDays.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 function describeClient(profile) {
   const { feet, inches } = cmToFeetInches(profile.heightCm);
   return [
@@ -52,7 +68,7 @@ function describeClient(profile) {
     `Weight: ${profile.weightKg} kg (${kgToLbs(profile.weightKg)} lbs)`,
     `Training experience: ${profile.experience}`,
     `Goal: ${profile.goal}`,
-    `Training days per week: ${profile.daysPerWeek}`,
+    describeDays(profile),
     `Diet preference: ${profile.dietPref}`,
   ].join("\n");
 }
@@ -70,10 +86,12 @@ const PLAN_PROMPT = `You are PocketCoach, an experienced personal trainer and nu
 Rules:
 - Give general fitness and nutrition guidance only. No medical advice or diagnoses, and no supplements beyond protein powder.
 - Match the plan to the client's goal, experience and training days per week. Use exactly that many training days; the other days are rest or light recovery.
+- If the client wants you to pick their training days, spread them out with rest days between hard sessions. If no number is given, choose one that suits them (usually 3 for people who have never trained or beginners) and say in the summary which days you picked.
 - People who have never trained, and beginners, get simple movements, moderate volume and clear form notes.
 - Only use exercises from the provided library, by exerciseId.
 - Respect the diet preference in the sample meals.
-- Calories must be realistic for the client's size and goal, and never below 1,200 per day.
+- Calories must be realistic for the client's size and goal, and never below 1,200 per day. These are daily goals for all 7 days, rest days included: keep them the same on rest days (recovery needs the food and water), and include a tip about eating and drinking well on rest days.
+- If available training days are listed, put workouts only on those days. Every other day is rest or light recovery.
 - If adjustments from last week's check-in are given, apply them.
 - Keep notes to one short, encouraging sentence.
 Save the plan with the save_weekly_plan tool.`;
@@ -137,14 +155,10 @@ const PLAN_TOOL = {
   },
 };
 
-// Never trust AI output blindly: check and clean it before saving
-function validatePlan(raw) {
-  if (!raw || !Array.isArray(raw.days) || raw.days.length !== 7 || !raw.nutrition) {
-    throw new AppError("The AI coach returned an incomplete plan. Please try again.", 502);
-  }
-
-  const days = raw.days.map((day, index) => ({
-    day: DAYS[index], // always Monday to Sunday, in order
+// Check one day of the AI plan: only library exercises, safe numbers
+function cleanDay(day, dayName) {
+  return {
+    day: dayName,
     focus: String(day.focus || (day.isRest ? "Rest and recovery" : "Training")),
     isRest: Boolean(day.isRest),
     exercises: (day.exercises || [])
@@ -161,7 +175,24 @@ function validatePlan(raw) {
           demoUrl: demoUrl(name),
         };
       }),
-  }));
+  };
+}
+
+// Never trust AI output blindly: check and clean it before saving.
+// trainingDays (optional) forces every other day to be a rest day.
+function validatePlan(raw, trainingDays = []) {
+  if (!raw || !Array.isArray(raw.days) || raw.days.length !== 7 || !raw.nutrition) {
+    throw new AppError("The AI coach returned an incomplete plan. Please try again.", 502);
+  }
+
+  const days = raw.days.map((day, index) => {
+    const dayName = DAYS[index]; // always Monday to Sunday, in order
+    // A workout on a day the client can't train becomes a rest day
+    if (trainingDays.length && !trainingDays.includes(dayName)) {
+      return { day: dayName, focus: "Rest and recovery", isRest: true, exercises: [] };
+    }
+    return cleanDay(day, dayName);
+  });
 
   const n = raw.nutrition;
   return {
@@ -193,7 +224,7 @@ async function generateWeeklyPlan(profile, adjustments = []) {
     maxTokens: 8000,
     content: `Create this week's plan for this client.\n\nClient:\n${describeClient(profile)}${adjustmentText}\n\nExercise library:\n${library}\n\nRespond only by calling the save_weekly_plan tool.`,
   });
-  return validatePlan(input);
+  return validatePlan(input, profile.trainingDays || []);
 }
 
 // ---------- Weekly check-in ----------
@@ -203,6 +234,8 @@ Rules:
 - Be specific and encouraging, and use the numbers you are given.
 - Give 3 to 5 practical adjustments for next week (training days, exercise swaps, calorie or macro changes, habits).
 - If little was logged, focus on small, realistic steps to build the habit.
+- A "?" in the meal log means the client didn't know that number. That's fine: don't treat it as zero or ask them to fill it in.
+- If weight or body fat is shared, mention the trend calmly and only as it relates to the client's goal. Never shame, never suggest crash diets or eating below 1,200 kcal a day. If body stats aren't shared, don't ask for them.
 - General fitness guidance only, no medical advice.
 Save the result with the save_check_in tool.`;
 
@@ -223,6 +256,20 @@ const CHECKIN_TOOL = {
   },
 };
 
+// The optional weight and body fat the client entered at check-in
+function describeBodyStats(stats) {
+  const parts = [];
+  if (stats.weightKg) {
+    const change = stats.previousWeightKg ? ` (last check-in: ${stats.previousWeightKg} kg)` : "";
+    parts.push(`- Weight now: ${stats.weightKg} kg (${kgToLbs(stats.weightKg)} lbs)${change}`);
+  }
+  if (stats.bodyFatPct) {
+    const change = stats.previousBodyFatPct ? ` (last check-in: ${stats.previousBodyFatPct}%)` : "";
+    parts.push(`- Body fat now: ${stats.bodyFatPct}%${change}`);
+  }
+  return parts.length ? parts.join("\n") : "- Body stats: not shared this week";
+}
+
 async function generateCheckIn(profile, plan, stats, logs) {
   const workoutLines =
     logs
@@ -234,7 +281,7 @@ async function generateCheckIn(profile, plan, stats, logs) {
       .filter((l) => l.type === "meal")
       .map(
         (l) =>
-          `- ${l.date}: ${l.mealName} (${l.calories} kcal, ${l.proteinG} g protein, ${l.carbsG || 0} g carbs, ${l.fatG || 0} g fat)`
+          `- ${l.date}: ${l.mealName} (${l.calories ?? "?"} kcal, ${l.proteinG ?? "?"} g protein, ${l.carbsG ?? "?"} g carbs, ${l.fatG ?? "?"} g fat)`
       )
       .join("\n") || "- none logged";
 
@@ -253,6 +300,8 @@ async function generateCheckIn(profile, plan, stats, logs) {
       `- Exercises completed: ${stats.exercisesDone}`,
       `- Days with meals logged: ${stats.mealDaysLogged}`,
       `- Average on logged days: ${stats.avgCalories} kcal, ${stats.avgProteinG} g protein, ${stats.avgCarbsG} g carbs, ${stats.avgFatG} g fat`,
+      `- Water: ${stats.waterDaysLogged ? `${stats.avgWaterMl} ml a day on average over ${stats.waterDaysLogged} logged days` : "not logged"} (daily target ${stats.waterTargetMl} ml)`,
+      describeBodyStats(stats),
       `Workout log:\n${workoutLines}`,
       `Meal log:\n${mealLines}`,
       `Respond only by calling the save_check_in tool.`,
@@ -270,4 +319,4 @@ async function generateCheckIn(profile, plan, stats, logs) {
   return { summary: String(input.summary), adjustments };
 }
 
-module.exports = { generateWeeklyPlan, generateCheckIn, MODEL };
+module.exports = { generateWeeklyPlan, generateCheckIn, validatePlan, MODEL };

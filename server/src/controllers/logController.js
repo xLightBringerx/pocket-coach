@@ -27,6 +27,15 @@ async function addMeal(req, res, next) {
   }
 }
 
+async function addWater(req, res, next) {
+  try {
+    const log = await logService.logWater(req.user._id, req.body);
+    res.status(201).json({ log });
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function removeLog(req, res, next) {
   try {
     await logService.deleteLog(req.user._id, req.params.id);
@@ -36,4 +45,4 @@ async function removeLog(req, res, next) {
   }
 }
 
-module.exports = { getWeekLogs, addWorkout, addMeal, removeLog };
+module.exports = { getWeekLogs, addWorkout, addMeal, addWater, removeLog };

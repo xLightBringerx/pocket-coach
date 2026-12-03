@@ -30,6 +30,15 @@ async function logWorkout(userId, { date, exerciseId }) {
   return Log.create({ user: userId, date, type: "workout", exerciseId, exerciseName: exercise.name });
 }
 
+// A number from the form, or undefined if the box was left empty ("don't know")
+function optionalNumber(value) {
+  if (value === undefined || value === null || value === "") return undefined;
+  const number = Number(value);
+  if (Number.isNaN(number)) throw new AppError("Please enter numbers only", 400);
+  return number;
+}
+
+// Calories and macros are optional: a blank box is saved as "unknown", not 0
 async function logMeal(userId, { date, mealName, calories, proteinG, carbsG, fatG }) {
   checkDate(date);
   if (!mealName || !String(mealName).trim()) {
@@ -40,11 +49,21 @@ async function logMeal(userId, { date, mealName, calories, proteinG, carbsG, fat
     date,
     type: "meal",
     mealName: String(mealName).trim(),
-    calories: Number(calories) || 0,
-    proteinG: Number(proteinG) || 0,
-    carbsG: Number(carbsG) || 0,
-    fatG: Number(fatG) || 0,
+    calories: optionalNumber(calories),
+    proteinG: optionalNumber(proteinG),
+    carbsG: optionalNumber(carbsG),
+    fatG: optionalNumber(fatG),
   });
+}
+
+// One drink of water, any amount, stored in ml (the page converts oz to ml)
+async function logWater(userId, { date, amountMl }) {
+  checkDate(date);
+  const amount = Math.round(Number(amountMl));
+  if (!amount || amount < 10 || amount > 2000) {
+    throw new AppError("Water amount must be between 1 and 67 oz (10 to 2000 ml)", 400);
+  }
+  return Log.create({ user: userId, date, type: "water", amountMl: amount });
 }
 
 async function deleteLog(userId, logId) {
@@ -53,4 +72,4 @@ async function deleteLog(userId, logId) {
   await log.deleteOne();
 }
 
-module.exports = { listWeekLogs, logWorkout, logMeal, deleteLog };
+module.exports = { listWeekLogs, logWorkout, logMeal, logWater, deleteLog };

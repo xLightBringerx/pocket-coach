@@ -2,6 +2,8 @@ const Plan = require("../models/Plan");
 const AppError = require("../utils/AppError");
 const aiService = require("./aiService");
 const logService = require("./logService");
+const { lbsToKg } = require("../utils/units");
+const { waterTargetMl } = require("../utils/hydration");
 
 // Stops repeated clicks on Regenerate or Check in (each call costs money)
 const COOLDOWN_SEC = 60;
@@ -61,15 +63,22 @@ function getLatestPlan(userId) {
 }
 
 // The server counts the numbers; the AI only writes the summary and adjustments
-function buildStats(plan, logs) {
+function buildStats(plan, logs, profile) {
   const workoutLogs = logs.filter((l) => l.type === "workout");
   const mealLogs = logs.filter((l) => l.type === "meal");
+  const waterLogs = logs.filter((l) => l.type === "water");
+  const waterDays = new Set(waterLogs.map((l) => l.date)).size;
+  const totalWater = waterLogs.reduce((sum, l) => sum + (l.amountMl || 0), 0);
   const trainingDays = plan.days.filter((d) => !d.isRest);
   const mealDays = new Set(mealLogs.map((l) => l.date)).size;
 
-  // Average per day that has meals logged
-  const average = (field) =>
-    mealDays ? Math.round(mealLogs.reduce((sum, l) => sum + (l[field] || 0), 0) / mealDays) : 0;
+  // Daily average of one number, using only meals where it was filled in
+  // (blank boxes mean "don't know", so they don't drag the average down)
+  const average = (field) => {
+    const known = mealLogs.filter((l) => typeof l[field] === "number");
+    const days = new Set(known.map((l) => l.date)).size;
+    return days ? Math.round(known.reduce((sum, l) => sum + l[field], 0) / days) : 0;
+  };
 
   return {
     workoutsPlanned: trainingDays.length,
@@ -81,23 +90,72 @@ function buildStats(plan, logs) {
     avgProteinG: average("proteinG"),
     avgCarbsG: average("carbsG"),
     avgFatG: average("fatG"),
+    waterDaysLogged: waterDays,
+    avgWaterMl: waterDays ? Math.round(totalWater / waterDays) : 0,
+    waterTargetMl: waterTargetMl(profile?.weightKg),
   };
 }
 
-async function runCheckIn(user) {
+// Optional weight and body fat from the check-in form. Blank fields are skipped.
+function parseBodyStats(body = {}) {
+  const stats = {};
+  const has = (value) => value !== undefined && value !== null && value !== "";
+
+  if (has(body.weightLbs) || has(body.weightKg)) {
+    const weightKg = has(body.weightLbs) ? lbsToKg(Number(body.weightLbs)) : Math.round(Number(body.weightKg) * 10) / 10;
+    if (!(weightKg >= 30 && weightKg <= 300)) {
+      throw new AppError("Weight must be between 66 and 660 lbs (30 to 300 kg)", 400);
+    }
+    stats.weightKg = weightKg;
+  }
+
+  if (has(body.bodyFatPct)) {
+    const bodyFatPct = Math.round(Number(body.bodyFatPct) * 10) / 10;
+    if (!(bodyFatPct >= 3 && bodyFatPct <= 70)) {
+      throw new AppError("Body fat must be between 3% and 70%", 400);
+    }
+    stats.bodyFatPct = bodyFatPct;
+  }
+  return stats;
+}
+
+// The most recent earlier check-in that recorded this stat, to show the change
+async function previousStat(userId, weekStart, field) {
+  const previous = await Plan.findOne({
+    user: userId,
+    weekStart: { $lt: weekStart },
+    [`checkIn.${field}`]: { $exists: true },
+  }).sort({ weekStart: -1 });
+  return previous ? previous.checkIn[field] : undefined;
+}
+
+async function runCheckIn(user, body = {}) {
   const plan = await getLatestPlan(user._id);
   if (!plan) throw new AppError("Build a plan before checking in", 400);
   if (isCoolingDown(plan.checkIn?.createdAt)) {
     throw new AppError("You just checked in. Please wait a minute before trying again.", 429);
   }
 
+  const bodyStats = parseBodyStats(body); // checked before calling the AI
   const logs = await logService.listWeekLogs(user._id, plan.weekStart);
-  const stats = buildStats(plan, logs);
-  const result = await aiService.generateCheckIn(user.profile, plan, stats, logs);
+  const stats = { ...buildStats(plan, logs, user.profile), ...bodyStats };
+
+  // Earlier numbers, only so the AI can see the trend (not saved again)
+  const trend = {
+    previousWeightKg: bodyStats.weightKg ? await previousStat(user._id, plan.weekStart, "weightKg") : undefined,
+    previousBodyFatPct: bodyStats.bodyFatPct ? await previousStat(user._id, plan.weekStart, "bodyFatPct") : undefined,
+  };
+  const result = await aiService.generateCheckIn(user.profile, plan, { ...stats, ...trend }, logs);
 
   plan.checkIn = { ...stats, ...result, createdAt: new Date() };
   await plan.save();
-  return plan;
+
+  // A new weight also updates the profile, so the next plan uses it
+  if (bodyStats.weightKg) {
+    user.profile.weightKg = bodyStats.weightKg;
+    await user.save();
+  }
+  return { plan, user };
 }
 
 module.exports = { generatePlan, getLatestPlan, runCheckIn };

@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
+const { WEEK_DAYS } = require("../utils/constants");
 
 // Fitness info collected during onboarding (filled in later)
 const profileSchema = new mongoose.Schema(
@@ -10,6 +11,10 @@ const profileSchema = new mongoose.Schema(
     experience: { type: String, enum: ["none", "beginner", "intermediate", "advanced"] },
     goal: { type: String, enum: ["bodybuilding", "athletic", "lifestyle", "weight-loss"] },
     daysPerWeek: { type: Number, min: 1, max: 7 },
+    // The days the client can train, e.g. ["Monday", "Wednesday", "Friday"]
+    trainingDays: [{ type: String, enum: WEEK_DAYS }],
+    // true when the client lets the AI coach choose their training days
+    coachPicksDays: { type: Boolean, default: false },
     dietPref: { type: String, enum: ["none", "vegetarian", "vegan", "keto", "other"], default: "none" },
     // Which units the user prefers to see; values are always stored in cm and kg
     units: { type: String, enum: ["imperial", "metric"], default: "imperial" },
