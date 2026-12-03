@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AuthContext } from "./AuthContext";
 import { fetchMe, loginUser, registerUser } from "../api/authApi";
+import { applyTheme } from "../utils/theme";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -15,6 +16,11 @@ export default function AuthProvider({ children }) {
       .catch(() => localStorage.removeItem("token")) // expired or invalid token
       .finally(() => setLoading(false));
   }, []);
+
+  // Use the theme saved on the account, so it follows the user to any device
+  useEffect(() => {
+    if (user?.theme) applyTheme(user.theme);
+  }, [user?.theme]);
 
   function saveSession({ token, user }) {
     localStorage.setItem("token", token);

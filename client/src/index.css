@@ -21,6 +21,10 @@
   --color-success-bg: rgba(27, 158, 128, 0.22);
   --color-warning: #ffd88a;
   --color-warning-bg: rgba(255, 209, 83, 0.16);
+  --color-input-bg: rgba(255, 255, 255, 0.06); /* text boxes and dropdowns */
+  --color-subtle-bg: rgba(255, 255, 255, 0.08); /* cancelled and declined badges */
+  --color-rest-bg: rgba(17, 20, 34, 0.55); /* rest day cards */
+  --page-tint: rgba(0, 0, 0, 0.55); /* darkens the background so text stays readable */
 
   /* Gradients */
   --gradient-bg: linear-gradient(135deg, #560ad1, #18322c, #1b9e80);
@@ -36,8 +40,81 @@
   color: var(--color-text);
   min-height: 100%;
   /* Dark tint over the gradient so text stays readable everywhere (accessibility contrast) */
-  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), var(--gradient-bg);
+  background: linear-gradient(var(--page-tint), var(--page-tint)), var(--gradient-bg);
   background-attachment: fixed; /* same background on every page, even when scrolling */
+}
+
+/* ==========================================================
+   Color themes (Account page). Each theme only changes the
+   variables above; index.html and utils/theme.js set
+   data-theme on the <html> tag.
+   ========================================================== */
+:root[data-theme="light"] {
+  --color-text: #1c1f2e;
+  --color-muted: #4a5068;
+  --color-border: rgba(28, 31, 46, 0.22);
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-surface-solid: #ffffff;
+  --color-primary: #9a3412; /* deep orange: links, active items, focus */
+  --color-primary-dark: #b91c1c;
+  --color-primary-soft: rgba(154, 52, 18, 0.1);
+  --color-on-primary: #ffffff;
+  --color-error: #9f1239;
+  --color-error-bg: rgba(225, 29, 72, 0.1);
+  --color-success: #065f46;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-warning: #854d0e;
+  --color-warning-bg: rgba(234, 179, 8, 0.18);
+  --color-input-bg: #ffffff;
+  --color-subtle-bg: rgba(28, 31, 46, 0.07);
+  --color-rest-bg: rgba(255, 255, 255, 0.65);
+  --page-tint: rgba(255, 255, 255, 0.3);
+  --gradient-bg: linear-gradient(135deg, #ede9fe, #ecfdf5, #ccfbf1);
+  --gradient-accent: linear-gradient(90deg, #b45309, #b91c1c);
+  --shadow: 0 8px 24px rgba(28, 31, 46, 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="high-contrast"] {
+  --color-text: #ffffff;
+  --color-muted: #e8e8e8;
+  --color-border: rgba(255, 255, 255, 0.75);
+  --color-surface: #000000;
+  --color-surface-solid: #000000;
+  --color-primary: #ffff00; /* bright yellow */
+  --color-primary-dark: #ffff00;
+  --color-primary-soft: rgba(255, 255, 0, 0.18);
+  --color-on-primary: #000000;
+  --color-error: #ffb3b3;
+  --color-error-bg: #3a0000;
+  --color-success: #8dffc1;
+  --color-success-bg: #00301a;
+  --color-warning: #ffff00;
+  --color-warning-bg: #2e2e00;
+  --color-input-bg: #000000;
+  --color-subtle-bg: #2b2b2b;
+  --color-rest-bg: #000000;
+  --page-tint: rgba(0, 0, 0, 0);
+  --gradient-bg: linear-gradient(#000000, #000000);
+  --gradient-accent: linear-gradient(90deg, #ffff00, #ffff00);
+  --shadow: none;
+}
+
+/* In high contrast, links are underlined too, so they never rely on color alone */
+:root[data-theme="high-contrast"] a {
+  text-decoration: underline;
+}
+
+:root[data-theme="ocean"] {
+  --color-surface: rgba(8, 20, 38, 0.82);
+  --color-surface-solid: #0b1628;
+  --color-primary: #67e8f9; /* aqua */
+  --color-primary-dark: #a78bfa; /* violet */
+  --color-primary-soft: rgba(103, 232, 249, 0.14);
+  --color-on-primary: #0b1530;
+  --color-rest-bg: rgba(8, 20, 38, 0.6);
+  --gradient-bg: linear-gradient(135deg, #0b2a6f, #0c3b4a, #0e7c86);
+  --gradient-accent: linear-gradient(90deg, #67e8f9, #a78bfa);
 }
 
 * {
@@ -275,7 +352,7 @@ textarea {
   padding: 10px 12px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-input-bg);
   color: var(--color-text);
 }
 
@@ -639,7 +716,7 @@ textarea {
 
 .status-cancelled,
 .status-declined {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-subtle-bg);
   color: var(--color-muted);
 }
 
@@ -756,7 +833,14 @@ textarea {
 }
 
 .rest-day {
-  background: rgba(17, 20, 34, 0.55);
+  background: var(--color-rest-bg);
+}
+
+/* The food and water goals at the bottom of every day, rest days included */
+.day-targets {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
 }
 
 .exercise-list {
@@ -976,13 +1060,6 @@ img.avatar {
   margin: 4px 0 12px;
 }
 
-/* The food and water goals at the bottom of every day, rest days included */
-.day-targets {
-  margin: 12px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border);
-}
-
 .water-total {
   margin: 0 0 8px;
   font-size: 1.25rem;
@@ -1128,5 +1205,139 @@ summary:focus-visible {
 
   .nav-links.open {
     display: flex;
+  }
+}
+
+/* ---------- Color themes (Account page) ---------- */
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.theme-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.theme-option input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.theme-option span {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A small preview of each theme's colors (decoration only) */
+.theme-swatch {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.swatch-default {
+  background: linear-gradient(90deg, #ffd153, #ff4d4d) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #560ad1, #18322c, #1b9e80);
+}
+
+.swatch-light {
+  background: linear-gradient(90deg, #b45309, #b91c1c) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #ede9fe, #ecfdf5, #ccfbf1);
+}
+
+.swatch-high-contrast {
+  background: linear-gradient(#ffff00, #ffff00) bottom / 100% 30% no-repeat, #000000;
+}
+
+.swatch-ocean {
+  background: linear-gradient(90deg, #67e8f9, #a78bfa) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #0b2a6f, #0c3b4a, #0e7c86);
+}
+
+.swatch-system {
+  background: linear-gradient(135deg, #ede9fe 50%, #18322c 50%);
+}
+
+/* ---------- Trainer dashboard ---------- */
+.alert-warning {
+  margin-bottom: 16px;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.trainer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* One weekly hours row: day, start, end, remove */
+.hours-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.manage-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.manage-item h2 {
+  margin: 0 0 4px;
+}
+
+.manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hidden-service {
+  opacity: 0.75;
+}
+
+@media (max-width: 700px) {
+  .hours-row {
+    grid-template-columns: 1fr 1fr;
   }
 }

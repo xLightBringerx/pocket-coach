@@ -5,6 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PocketCoach</title>
+    <script>
+      // Apply the saved color theme before the page draws, so it never flashes the wrong colors.
+      // utils/theme.js does the same thing once the app has loaded.
+      (function () {
+        var choice = "default";
+        try {
+          choice = localStorage.getItem("theme") || "default";
+        } catch (e) {
+          // storage blocked: use the default theme
+        }
+        if (choice === "system") {
+          var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          choice = light ? "light" : "default";
+        }
+        document.documentElement.setAttribute("data-theme", choice);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -2,15 +2,18 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Avatar from "../components/Avatar";
 import useAuth from "../hooks/useAuth";
-import { removePhoto, uploadPhoto } from "../api/profileApi";
+import { removePhoto, saveTheme, uploadPhoto } from "../api/profileApi";
 import { getErrorMessage } from "../api/client";
 import { resizeImageToSquare } from "../utils/image";
+import { THEMES, applyTheme } from "../utils/theme";
 
 export default function Account() {
   const { user, updateUser } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [themeChoice, setThemeChoice] = useState(user.theme || "default");
+  const [themeError, setThemeError] = useState("");
 
   async function handleFileChange(e) {
     const file = e.target.files[0];
@@ -49,6 +52,22 @@ export default function Account() {
     }
   }
 
+  // Switch straight away, then save it on the account so it follows the user to other devices
+  async function handleThemeChange(e) {
+    const previous = themeChoice;
+    const theme = e.target.value;
+    setThemeChoice(theme);
+    setThemeError("");
+    applyTheme(theme);
+    try {
+      updateUser(await saveTheme(theme));
+    } catch (err) {
+      setThemeChoice(previous);
+      applyTheme(previous);
+      setThemeError(getErrorMessage(err));
+    }
+  }
+
   return (
     <>
       <h1>Account</h1>
@@ -58,8 +77,16 @@ export default function Account() {
 
       <section className="card plan-section">
         <h2>Profile photo</h2>
-        {message && <p className="alert alert-success" role="status">{message}</p>}
-        {error && <p className="alert alert-error" role="alert">{error}</p>}
+        {message && (
+          <p className="alert alert-success" role="status">
+            {message}
+          </p>
+        )}
+        {error && (
+          <p className="alert alert-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <div className="account-photo">
           <Avatar name={user.name} photo={user.photo} size="lg" />
@@ -84,6 +111,51 @@ export default function Account() {
 
         <p className="muted small">JPG, PNG or WebP. It's cropped to a square and resized automatically.</p>
       </section>
+
+      <section className="card plan-section">
+        <h2>Color theme</h2>
+        {themeError && (
+          <p className="alert alert-error" role="alert">
+            {themeError}
+          </p>
+        )}
+        <fieldset>
+          <legend className="muted">Pick how PocketCoach looks. It's saved to your account.</legend>
+          <div className="theme-options">
+            {THEMES.map((theme) => (
+              <label key={theme.value} className="theme-option">
+                <input
+                  type="radio"
+                  name="theme"
+                  value={theme.value}
+                  checked={themeChoice === theme.value}
+                  onChange={handleThemeChange}
+                />
+                <span className={`theme-swatch swatch-${theme.value}`} aria-hidden="true" />
+                <span>
+                  <strong>{theme.label}</strong>
+                  <span className="muted small">{theme.description}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </section>
+
+      {user.role === "trainer" && (
+        <section className="card plan-section">
+          <h2>Trainer profile</h2>
+          <p className="muted">Update your bio, specialties, weekly hours and services.</p>
+          <div className="manage-actions">
+            <Link to="/trainer/profile" className="btn btn-outline">
+              Edit trainer profile
+            </Link>
+            <Link to="/trainer/services" className="btn btn-outline">
+              Manage services
+            </Link>
+          </div>
+        </section>
+      )}
 
       {user.role === "client" && (
         <section className="card plan-section">

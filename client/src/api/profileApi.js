@@ -10,6 +10,11 @@ export async function uploadPhoto(photo) {
   return res.data.user;
 }
 
+export async function saveTheme(theme) {
+  const res = await api.put("/users/me/theme", { theme });
+  return res.data.user;
+}
+
 export async function removePhoto() {
   const res = await api.delete("/users/me/photo");
   return res.data.user;
