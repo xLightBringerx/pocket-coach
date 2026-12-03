@@ -55,6 +55,12 @@ export default function Plan() {
   const units = user.profile?.units === "metric" ? "metric" : "imperial";
   const waterGoal = formatWater(waterTargetMl(user.profile?.weightKg), units); // e.g. "96 oz"
   const [waterValue, waterUnit] = waterGoal.split(" ");
+  const coachDays = plan
+    ? plan.days
+        .filter((d) => !d.isRest)
+        .map((d) => d.day)
+        .join(", ")
+    : "";
 
   if (loading) return <p className="page-message">Loading your plan...</p>;
   if (error)
@@ -110,6 +116,11 @@ export default function Plan() {
           <section className="card plan-section">
             <h2>Coach's notes</h2>
             <p>{plan.summary}</p>
+            {user.profile?.coachPicksDays && (
+              <p className="muted small">
+                You let your coach pick your training days. This week's picks: {coachDays || "rest days only"}.
+              </p>
+            )}
             {plan.appliedAdjustments?.length > 0 && (
               <>
                 <h3>Adjusted from your last check-in</h3>

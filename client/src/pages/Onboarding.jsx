@@ -73,7 +73,11 @@ export default function Onboarding() {
     try {
       const updatedUser = await saveProfile(form);
       updateUser(updatedUser);
-      navigate("/plan", { state: { message: "Profile saved! Now let your AI coach build this week's plan." } });
+      // Saving doesn't change a plan that's already built, so say how to update it
+      const message = user.onboardingComplete
+        ? "Profile saved! Click Regenerate to rebuild this week's plan with your changes."
+        : "Profile saved! Now let your AI coach build this week's plan.";
+      navigate("/plan", { state: { message } });
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -86,11 +90,6 @@ export default function Onboarding() {
       <form className="card auth-card onboarding-card" onSubmit={handleSubmit}>
         <h1>{user.onboardingComplete ? "Update your profile" : "Tell us about you"}</h1>
         <p className="muted">Your AI coach uses this to build your weekly workout and diet plan.</p>
-        {error && (
-          <p className="alert alert-error" role="alert">
-            {error}
-          </p>
-        )}
 
         <fieldset>
           <legend>Units</legend>
@@ -284,6 +283,13 @@ export default function Onboarding() {
           PocketCoach gives general fitness guidance, not medical advice. Check with a doctor before starting a new
           program if you have a health condition.
         </p>
+
+        {/* Shown right above the button, where the user is looking when they click it */}
+        {error && (
+          <p className="alert alert-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <button className="btn btn-primary btn-block" disabled={submitting}>
           {submitting ? "Saving..." : "Save and continue"}

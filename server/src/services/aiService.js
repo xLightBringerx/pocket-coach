@@ -50,7 +50,7 @@ function describeDays(profile) {
     const howMany = profile.daysPerWeek
       ? `${profile.daysPerWeek} days a week`
       : "choose how many days a week suits their goal and experience";
-    return `Training days: the client wants you to pick them (${howMany})`;
+    return `Training days: the client wants you to pick them (${howMany}). Ignore any specific days named in earlier check-in adjustments.`;
   }
   return [
     `Training days per week: ${profile.daysPerWeek}`,
