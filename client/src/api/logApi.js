@@ -18,3 +18,8 @@ export async function logMeal(data) {
 export async function deleteLog(id) {
   await api.delete(`/logs/${id}`);
 }
+
+export async function logWater(data) {
+  const res = await api.post("/logs/water", data);
+  return res.data.log;
+}

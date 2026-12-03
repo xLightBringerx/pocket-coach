@@ -4,7 +4,7 @@ import useAuth from "../hooks/useAuth";
 import useApiData from "../hooks/useApiData";
 import { fetchCurrentPlan, generatePlan } from "../api/planApi";
 import { getErrorMessage } from "../api/client";
-import { formatDate } from "../utils/format";
+import { formatDate, formatWater, waterTargetMl } from "../utils/format";
 import CheckInCard from "../components/CheckInCard";
 
 export default function Plan() {
@@ -51,8 +51,18 @@ export default function Plan() {
     );
   }
 
+  // The same food and water goals apply every day of the week, rest days included
+  const units = user.profile?.units === "metric" ? "metric" : "imperial";
+  const waterGoal = formatWater(waterTargetMl(user.profile?.weightKg), units); // e.g. "96 oz"
+  const [waterValue, waterUnit] = waterGoal.split(" ");
+
   if (loading) return <p className="page-message">Loading your plan...</p>;
-  if (error) return <p className="alert alert-error" role="alert">{error}</p>;
+  if (error)
+    return (
+      <p className="alert alert-error" role="alert">
+        {error}
+      </p>
+    );
 
   return (
     <>
@@ -76,8 +86,16 @@ export default function Plan() {
         )}
       </div>
 
-      {location.state?.message && <p className="alert alert-success" role="status">{location.state.message}</p>}
-      {generateError && <p className="alert alert-error" role="alert">{generateError}</p>}
+      {location.state?.message && (
+        <p className="alert alert-success" role="status">
+          {location.state.message}
+        </p>
+      )}
+      {generateError && (
+        <p className="alert alert-error" role="alert">
+          {generateError}
+        </p>
+      )}
 
       {!plan ? (
         <div className="card page-message">
@@ -107,12 +125,14 @@ export default function Plan() {
           <CheckInCard plan={plan} onUpdated={() => setVersion((v) => v + 1)} />
 
           <section className="card plan-section">
-            <h2>Daily nutrition targets</h2>
+            <h2>Daily nutrition and water goals</h2>
+            <p className="muted small">These goals apply all 7 days, rest days included.</p>
             <div className="stat-grid">
               <Stat label="Calories" value={plan.nutrition.calories} unit="kcal" />
               <Stat label="Protein" value={plan.nutrition.proteinG} unit="g" />
               <Stat label="Carbs" value={plan.nutrition.carbsG} unit="g" />
               <Stat label="Fat" value={plan.nutrition.fatG} unit="g" />
+              <Stat label="Water" value={waterValue} unit={waterUnit} />
             </div>
 
             {plan.nutrition.tips.length > 0 && (
@@ -150,7 +170,10 @@ export default function Plan() {
                 </div>
 
                 {day.isRest || day.exercises.length === 0 ? (
-                  <p className="muted">Rest day. Light walking and stretching are fine.</p>
+                  <p className="muted">
+                    Rest day. Light walking and stretching are fine. Keep hitting your food and water goals: they help
+                    you recover.
+                  </p>
                 ) : (
                   <ul className="exercise-list">
                     {day.exercises.map((ex, index) => (
@@ -176,6 +199,11 @@ export default function Plan() {
                     ))}
                   </ul>
                 )}
+
+                <p className="day-targets muted small">
+                  Daily goals: {plan.nutrition.calories} kcal · {plan.nutrition.proteinG} g protein ·{" "}
+                  {plan.nutrition.carbsG} g carbs · {plan.nutrition.fatG} g fat · {waterGoal} water
+                </p>
               </section>
             ))}
           </div>
