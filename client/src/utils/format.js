@@ -106,3 +106,37 @@ export function addDaysTo(date, days) {
   const dd = String(result.getDate()).padStart(2, "0");
   return `${result.getFullYear()}-${mm}-${dd}`;
 }
+
+// Plan days run Monday to Sunday
+export const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+// Sensible starting days for older profiles that only stored "days per week"
+const DEFAULT_TRAINING_DAYS = {
+  1: ["Monday"],
+  2: ["Monday", "Thursday"],
+  3: ["Monday", "Wednesday", "Friday"],
+  4: ["Monday", "Tuesday", "Thursday", "Friday"],
+  5: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  6: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  7: WEEK_DAYS,
+};
+
+export function defaultTrainingDays(daysPerWeek = 3) {
+  return DEFAULT_TRAINING_DAYS[daysPerWeek] || DEFAULT_TRAINING_DAYS[3];
+}
+
+// ---------- Water ----------
+export const ML_PER_OZ = 29.5735;
+const ONE_GALLON_ML = 3785; // 128 oz, the highest daily goal
+
+// Same rule as the server: about 35 ml per kg, from 1.5 litres up to 1 US gallon
+export function waterTargetMl(weightKg) {
+  if (!weightKg) return 2500;
+  const ml = Math.round((weightKg * 35) / 50) * 50;
+  return Math.min(ONE_GALLON_ML, Math.max(1500, ml));
+}
+
+// 1000 ml -> "34 oz" (imperial) or "1000 ml" (metric)
+export function formatWater(ml, units = "imperial") {
+  return units === "metric" ? `${Math.round(ml)} ml` : `${Math.round(ml / ML_PER_OZ)} oz`;
+}

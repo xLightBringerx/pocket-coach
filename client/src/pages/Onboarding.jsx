@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import { saveProfile } from "../api/profileApi";
 import { getErrorMessage } from "../api/client";
-import { DIET_OPTIONS, EXPERIENCE_OPTIONS, GOALS, GOAL_LABELS } from "../utils/format";
+import { DIET_OPTIONS, EXPERIENCE_OPTIONS, GOALS, GOAL_LABELS, WEEK_DAYS, defaultTrainingDays } from "../utils/format";
 
 const EMPTY_FORM = {
   units: "imperial",
@@ -15,7 +15,9 @@ const EMPTY_FORM = {
   weightKg: "",
   experience: "",
   goal: "",
-  daysPerWeek: "3",
+  trainingDays: defaultTrainingDays(3),
+  coachPicksDays: false,
+  daysPerWeek: "", // only used when the coach picks: "" means the coach decides
   dietPref: "none",
 };
 
@@ -33,7 +35,9 @@ function formFromProfile(profile) {
     weightKg: String(profile.weightKg),
     experience: profile.experience,
     goal: profile.goal,
-    daysPerWeek: String(profile.daysPerWeek),
+    trainingDays: profile.trainingDays?.length ? profile.trainingDays : defaultTrainingDays(profile.daysPerWeek),
+    coachPicksDays: Boolean(profile.coachPicksDays),
+    daysPerWeek: profile.coachPicksDays && profile.daysPerWeek ? String(profile.daysPerWeek) : "",
     dietPref: profile.dietPref || "none",
   };
 }
@@ -50,9 +54,21 @@ export default function Onboarding() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
+  // Turn a training day on or off, keeping Monday-to-Sunday order
+  function toggleDay(day) {
+    const chosen = form.trainingDays.includes(day)
+      ? form.trainingDays.filter((d) => d !== day)
+      : [...form.trainingDays, day];
+    setForm({ ...form, trainingDays: WEEK_DAYS.filter((d) => chosen.includes(d)) });
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    if (!form.coachPicksDays && form.trainingDays.length === 0) {
+      setError("Pick at least one training day, or let your coach pick");
+      return;
+    }
     setSubmitting(true);
     try {
       const updatedUser = await saveProfile(form);
@@ -70,7 +86,11 @@ export default function Onboarding() {
       <form className="card auth-card onboarding-card" onSubmit={handleSubmit}>
         <h1>{user.onboardingComplete ? "Update your profile" : "Tell us about you"}</h1>
         <p className="muted">Your AI coach uses this to build your weekly workout and diet plan.</p>
-        {error && <p className="alert alert-error" role="alert">{error}</p>}
+        {error && (
+          <p className="alert alert-error" role="alert">
+            {error}
+          </p>
+        )}
 
         <fieldset>
           <legend>Units</legend>
@@ -103,29 +123,71 @@ export default function Onboarding() {
           <div className="form-row">
             <label>
               Height (ft)
-              <input type="number" name="heightFt" min="3" max="8" value={form.heightFt} onChange={handleChange} required />
+              <input
+                type="number"
+                name="heightFt"
+                min="3"
+                max="8"
+                value={form.heightFt}
+                onChange={handleChange}
+                required
+              />
             </label>
             <label>
               Height (in)
-              <input type="number" name="heightIn" min="0" max="11" value={form.heightIn} onChange={handleChange} required />
+              <input
+                type="number"
+                name="heightIn"
+                min="0"
+                max="11"
+                value={form.heightIn}
+                onChange={handleChange}
+                required
+              />
             </label>
           </div>
         ) : (
           <label>
             Height (cm)
-            <input type="number" name="heightCm" min="100" max="250" step="0.1" value={form.heightCm} onChange={handleChange} required />
+            <input
+              type="number"
+              name="heightCm"
+              min="100"
+              max="250"
+              step="0.1"
+              value={form.heightCm}
+              onChange={handleChange}
+              required
+            />
           </label>
         )}
 
         {isImperial ? (
           <label>
             Weight (lbs)
-            <input type="number" name="weightLbs" min="66" max="660" value={form.weightLbs} onChange={handleChange} required />
+            <input
+              type="number"
+              name="weightLbs"
+              min="66"
+              max="660"
+              value={form.weightLbs}
+              onChange={handleChange}
+              required
+            />
           </label>
         ) : (
           <label>
             Weight (kg)
-            <input type="number" name="weightKg" min="30" max="300" step="0.1" value={form.weightKg} onChange={handleChange} required />
+            <input
+              type="number"
+              name="weightKg"
+              min="30"
+              max="300"
+              step="0.1"
+              value={form.weightKg}
+              onChange={handleChange}
+              required
+            />
           </label>
         )}
 
@@ -153,16 +215,59 @@ export default function Onboarding() {
           </select>
         </label>
 
-        <label>
-          Training days per week
-          <select name="daysPerWeek" value={form.daysPerWeek} onChange={handleChange}>
-            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
+        <fieldset>
+          <legend>Which days can you train?</legend>
+          <label className="check-item coach-pick">
+            <input
+              type="checkbox"
+              name="coachPicksDays"
+              checked={form.coachPicksDays}
+              onChange={(e) => setForm({ ...form, coachPicksDays: e.target.checked })}
+            />
+            <span>Let my coach pick</span>
+          </label>
+
+          {form.coachPicksDays ? (
+            <label>
+              How many days a week?
+              <select name="daysPerWeek" value={form.daysPerWeek} onChange={handleChange}>
+                <option value="">Let my coach decide</option>
+                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                  <option key={n} value={n}>
+                    {n} {n === 1 ? "day" : "days"}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : (
+            <>
+              <div className="chip-row day-picker">
+                {WEEK_DAYS.map((day) => {
+                  const on = form.trainingDays.includes(day);
+                  return (
+                    <button
+                      key={day}
+                      type="button"
+                      className={on ? "chip active" : "chip"}
+                      aria-pressed={on}
+                      aria-label={day}
+                      onClick={() => toggleDay(day)}
+                    >
+                      {day.slice(0, 3)}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="muted small">
+                {form.trainingDays.length} {form.trainingDays.length === 1 ? "day" : "days"} a week. Your plan only puts
+                workouts on these days.
+              </p>
+            </>
+          )}
+          {form.coachPicksDays && (
+            <p className="muted small">Your coach will choose the days and show them on your plan.</p>
+          )}
+        </fieldset>
 
         <label>
           Diet preference

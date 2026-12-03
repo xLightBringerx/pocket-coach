@@ -966,6 +966,77 @@ img.avatar {
   font-size: 0.85rem;
 }
 
+/* ---------- Training days, water and check-in ---------- */
+.day-picker .chip {
+  min-width: 56px;
+}
+
+/* "Let my coach pick" sits between the legend and the days */
+.coach-pick {
+  margin: 4px 0 12px;
+}
+
+/* The food and water goals at the bottom of every day, rest days included */
+.day-targets {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.water-total {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.water-bar {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--color-primary);
+}
+
+.water-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+/* - [amount] + Add, all on one row */
+.stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.stepper input {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.stepper .btn-outline {
+  min-width: 44px;
+  padding: 10px 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.water-undo {
+  margin-bottom: 8px;
+}
+
+.checkin-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.checkin-form .form-row {
+  width: 100%;
+}
+
 /* ---------- Accessibility ---------- */
 /* "Skip to main content" link: off-screen until it gets keyboard focus */
 .skip-link {
