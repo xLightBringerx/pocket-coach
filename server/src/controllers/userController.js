@@ -28,4 +28,13 @@ async function removePhoto(req, res, next) {
   }
 }
 
-module.exports = { updateProfile, updatePhoto, removePhoto };
+async function updateTheme(req, res, next) {
+  try {
+    const user = await userService.updateMyTheme(req.user, req.body.theme);
+    res.json({ user: toPublicUser(user) });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { updateProfile, updatePhoto, removePhoto, updateTheme };

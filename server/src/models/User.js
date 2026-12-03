@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
-const { WEEK_DAYS } = require("../utils/constants");
+const { WEEK_DAYS, THEMES } = require("../utils/constants");
 
 // Fitness info collected during onboarding (filled in later)
 const profileSchema = new mongoose.Schema(
@@ -38,6 +38,7 @@ const userSchema = new mongoose.Schema(
     profile: profileSchema,
     onboardingComplete: { type: Boolean, default: false },
     photo: { type: String, default: "" }, // small profile photo stored as a data URL
+    theme: { type: String, enum: THEMES, default: "default" }, // color theme, follows them to any device
   },
   { timestamps: true } // adds createdAt and updatedAt automatically
 );

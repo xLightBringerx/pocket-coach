@@ -4,4 +4,7 @@ const GOALS = ["bodybuilding", "athletic", "lifestyle", "weight-loss"];
 // Plan days run Monday to Sunday
 const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-module.exports = { GOALS, WEEK_DAYS };
+// Color themes a user can pick on the Account page ("system" follows the device's light/dark setting)
+const THEMES = ["default", "light", "high-contrast", "ocean", "system"];
+
+module.exports = { GOALS, WEEK_DAYS, THEMES };

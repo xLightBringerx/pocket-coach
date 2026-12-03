@@ -19,6 +19,7 @@ function toPublicUser(user) {
     onboardingComplete: user.onboardingComplete,
     profile: user.profile || null,
     photo: user.photo || "",
+    theme: user.theme || "default",
   };
 }
 

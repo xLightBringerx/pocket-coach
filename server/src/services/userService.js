@@ -1,6 +1,6 @@
 const AppError = require("../utils/AppError");
 const { feetInchesToCm, lbsToKg } = require("../utils/units");
-const { WEEK_DAYS } = require("../utils/constants");
+const { WEEK_DAYS, THEMES } = require("../utils/constants");
 
 const REQUIRED_FIELDS = ["age", "experience", "goal"];
 
@@ -98,4 +98,14 @@ async function removeMyPhoto(user) {
   return user;
 }
 
-module.exports = { updateMyProfile, updateMyPhoto, removeMyPhoto };
+// Any logged-in user can pick one of the preset color themes
+async function updateMyTheme(user, theme) {
+  if (!THEMES.includes(theme)) {
+    throw new AppError("Please pick one of the listed themes", 400);
+  }
+  user.theme = theme;
+  await user.save();
+  return user;
+}
+
+module.exports = { updateMyProfile, updateMyPhoto, removeMyPhoto, updateMyTheme };
