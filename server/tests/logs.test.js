@@ -58,6 +58,22 @@ describe("Workout and meal logs", () => {
     expect(res.status).toBe(404);
   });
 
+    test("logs any amount of water, down to 1 oz, and rejects silly amounts", async () => {
+    const oneOunce = await post("water", { date: MONDAY, amountMl: 30 });
+    expect(oneOunce.status).toBe(201);
+    expect(oneOunce.body.log.amountMl).toBe(30);
+    const tooMuch = await post("water", { date: MONDAY, amountMl: 9000 });
+    expect(tooMuch.status).toBe(400);
+    const nothing = await post("water", { date: MONDAY, amountMl: 0 });
+    expect(nothing.status).toBe(400);
+  });
+
+  test("a meal with only a name saves its numbers as unknown, not 0", async () => {
+    const res = await post("meal", { date: MONDAY, mealName: "Mystery snack", calories: "" });
+    expect(res.status).toBe(201);
+    expect(res.body.log.calories).toBeUndefined();
+  });
+
   test("trainers can't use the log (403)", async () => {
     const trainer = await createUser("trainer");
     const res = await post("meal", { date: MONDAY, mealName: "Nope" }, trainer.token);
