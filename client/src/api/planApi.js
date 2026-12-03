@@ -10,7 +10,8 @@ export async function generatePlan() {
   return res.data.plan;
 }
 
-export async function runCheckIn() {
-  const res = await api.post("/plans/check-in");
-  return res.data.plan;
+// bodyStats is optional: { weightLbs or weightKg, bodyFatPct }
+export async function runCheckIn(bodyStats = {}) {
+  const res = await api.post("/plans/check-in", bodyStats);
+  return res.data; // { plan, user }
 }
