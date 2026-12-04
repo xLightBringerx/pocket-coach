@@ -1636,7 +1636,7 @@ summary:focus-visible {
   --color-subtle-bg: rgba(31, 41, 55, 0.07);
   --color-rest-bg: rgba(255, 255, 255, 0.65);
   --page-tint: rgba(255, 255, 255, 0.2);
-  --gradient-bg: linear-gradient(135deg, #fbcfe8, #fdf2f8, #ffffff, #d1fae5, #a7f3d0);
+  --gradient-bg: linear-gradient(135deg, #fc38a7, #ff96d0, #ffffff, #aaf7cf, #57f0a8);
   --gradient-accent: linear-gradient(90deg, #db2777, #047857);
   --shadow: 0 8px 24px rgba(31, 41, 55, 0.12);
   color-scheme: light;
@@ -1654,9 +1654,25 @@ summary:focus-visible {
   --color-primary-soft: rgba(254, 167, 18, 0.15);
   --color-on-primary: #2b1209;
   --color-rest-bg: rgba(43, 18, 9, 0.6);
-  --page-tint: rgba(0, 0, 0, 0.25);
-  --gradient-bg: linear-gradient(135deg, #3a170c, #562717, #6b3320, #562717);
+    /* A darker tint keeps all text readable on top of the bright stripes */
+  --page-tint: rgba(0, 0, 0, 0.5);
+  /* Diagonal stripes of brown, red, orange, gold and cream, repeating across the page */
+  --gradient-bg: repeating-linear-gradient(
+    135deg,
+    #562717 0 56px,
+    #c21717 56px 112px,
+    #e76219 112px 168px,
+    #fea712 168px 224px,
+    #fddca9 224px 280px
+  );
   --gradient-accent: linear-gradient(90deg, #e76219, #fea712, #fddca9);
+}
+
+/* Page titles sit right on the stripes, so they use just the gold-to-cream part of the accent */
+:root[data-theme="retro"] h1 {
+  background: linear-gradient(90deg, #fea712, #fddca9);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 /* The retro stripes (red, orange, gold, cream) under the navbar */
