@@ -5,7 +5,11 @@ import useAuth from "../hooks/useAuth";
 import { removePhoto, saveTheme, uploadPhoto } from "../api/profileApi";
 import { getErrorMessage } from "../api/client";
 import { resizeImageToSquare } from "../utils/image";
-import { THEMES, applyTheme } from "../utils/theme";
+import { ACCESSIBLE_THEMES, THEMES, applyTheme } from "../utils/theme";
+
+// Fun color themes first, then the plain, accessible ones in their own group
+const FUN_THEMES = THEMES.filter((theme) => !ACCESSIBLE_THEMES.includes(theme.value));
+const EASY_THEMES = ACCESSIBLE_THEMES.map((value) => THEMES.find((theme) => theme.value === value)).filter(Boolean);
 
 export default function Account() {
   const { user, updateUser } = useAuth();
@@ -68,6 +72,23 @@ export default function Account() {
     }
   }
 
+  // One theme choice. Every option shares name="theme", so only one can be picked across both groups.
+  function renderThemeOption(theme) {
+    return (
+      <label key={theme.value} className="theme-option">
+        <input
+          type="radio"
+          name="theme"
+          value={theme.value}
+          checked={themeChoice === theme.value}
+          onChange={handleThemeChange}
+        />
+        <span className={`theme-swatch swatch-${theme.value}`} aria-hidden="true" />
+        <strong>{theme.label}</strong>
+      </label>
+    );
+  }
+
   return (
     <>
       <h1>Account</h1>
@@ -119,26 +140,17 @@ export default function Account() {
             {themeError}
           </p>
         )}
-        <fieldset>
-          <legend className="muted">Pick how PocketCoach looks. It's saved to your account.</legend>
-          <div className="theme-options">
-            {THEMES.map((theme) => (
-              <label key={theme.value} className="theme-option">
-                <input
-                  type="radio"
-                  name="theme"
-                  value={theme.value}
-                  checked={themeChoice === theme.value}
-                  onChange={handleThemeChange}
-                />
-                <span className={`theme-swatch swatch-${theme.value}`} aria-hidden="true" />
-                <span>
-                  <strong>{theme.label}</strong>
-                  {/* <span className="muted small">{theme.description}</span> */}
-                </span>
-              </label>
-            ))}
-          </div>
+        <p className="muted">Pick how PocketCoach looks. It's saved to your account.</p>
+
+        <fieldset className="theme-group">
+          <legend>Color themes</legend>
+          <div className="theme-options">{FUN_THEMES.map(renderThemeOption)}</div>
+        </fieldset>
+
+        <fieldset className="theme-group">
+          <legend>Accessibility and device</legend>
+          <p className="muted small">Plain, easy-to-read themes, or let your phone or computer choose light or dark.</p>
+          <div className="theme-options">{EASY_THEMES.map(renderThemeOption)}</div>
         </fieldset>
       </section>
 

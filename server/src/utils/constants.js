@@ -8,6 +8,7 @@ const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satu
 const THEMES = [
   "default",
   "light",
+  "dark",
   "high-contrast",
   "ocean",
   "coastal",

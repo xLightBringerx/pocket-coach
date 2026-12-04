@@ -3,6 +3,7 @@
 export const THEMES = [
   { value: "default", label: "Default", description: "Purple, green and teal with a gold-to-red accent" },
   { value: "light", label: "Light", description: "Light background with dark text" },
+  { value: "dark", label: "Dark", description: "Plain charcoal with white text, no gradients" },
   {
     value: "high-contrast",
     label: "High contrast",
@@ -31,6 +32,8 @@ export const THEMES = [
   { value: "system", label: "Match My Device", description: "Light or dark, following your phone or computer" },
 ];
 
+// The plain, easy-to-read themes, shown in their own group at the end of the Account page
+export const ACCESSIBLE_THEMES = ["light", "dark", "high-contrast", "system"];
 const STORAGE_KEY = "theme";
 const lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
@@ -45,9 +48,9 @@ export function getSavedTheme() {
 
 let currentChoice = getSavedTheme();
 
-// "system" becomes "light" or "default"; anything unknown becomes "default"
+// "system" becomes "light" or "dark"; anything unknown becomes "default"
 function resolveTheme(choice) {
-  if (choice === "system") return lightQuery?.matches ? "light" : "default";
+  if (choice === "system") return lightQuery?.matches ? "light" : "dark";
   return THEMES.some((theme) => theme.value === choice) ? choice : "default";
 }
 

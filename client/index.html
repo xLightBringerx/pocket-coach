@@ -17,7 +17,7 @@
         }
         if (choice === "system") {
           var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-          choice = light ? "light" : "default";
+          choice = light ? "light" : "dark";
         }
         document.documentElement.setAttribute("data-theme", choice);
       })();
