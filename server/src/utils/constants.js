@@ -23,6 +23,8 @@ const THEMES = [
   "cotton-candy",
   "neon",
   "miami-nights",
+  "mint-blossom",
+  "retro",
   "system",
 ];
 

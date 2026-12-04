@@ -1614,3 +1614,68 @@ summary:focus-visible {
   background: linear-gradient(90deg, #f36a78, #f87572, #ff9b55, #ffb458) bottom / 100% 30% no-repeat,
     linear-gradient(135deg, #3b146b, #7b208f, #c9349b);
 }
+
+/* Mint Blossom: a light theme in pink, white and mint green */
+:root[data-theme="mint-blossom"] {
+  --color-text: #1f2937;
+  --color-muted: #4b5563;
+  --color-border: rgba(31, 41, 55, 0.2);
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-surface-solid: #ffffff;
+  --color-primary: #be185d; /* deep pink: links, active items, focus */
+  --color-primary-dark: #047857; /* deep mint */
+  --color-primary-soft: rgba(190, 24, 93, 0.1);
+  --color-on-primary: #ffffff;
+  --color-error: #9f1239;
+  --color-error-bg: rgba(225, 29, 72, 0.1);
+  --color-success: #065f46;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-warning: #854d0e;
+  --color-warning-bg: rgba(234, 179, 8, 0.18);
+  --color-input-bg: #ffffff;
+  --color-subtle-bg: rgba(31, 41, 55, 0.07);
+  --color-rest-bg: rgba(255, 255, 255, 0.65);
+  --page-tint: rgba(255, 255, 255, 0.2);
+  --gradient-bg: linear-gradient(135deg, #fbcfe8, #fdf2f8, #ffffff, #d1fae5, #a7f3d0);
+  --gradient-accent: linear-gradient(90deg, #db2777, #047857);
+  --shadow: 0 8px 24px rgba(31, 41, 55, 0.12);
+  color-scheme: light;
+}
+
+/* Retro '70s: chocolate brown with red, orange, gold and cream stripes */
+:root[data-theme="retro"] {
+  --color-text: #fdf1dc;
+  --color-muted: #e8d2b0;
+  --color-border: rgba(253, 220, 169, 0.2);
+  --color-surface: rgba(43, 18, 9, 0.85);
+  --color-surface-solid: #2b1209;
+  --color-primary: #fea712; /* gold */
+  --color-primary-dark: #e76219; /* orange */
+  --color-primary-soft: rgba(254, 167, 18, 0.15);
+  --color-on-primary: #2b1209;
+  --color-rest-bg: rgba(43, 18, 9, 0.6);
+  --page-tint: rgba(0, 0, 0, 0.25);
+  --gradient-bg: linear-gradient(135deg, #3a170c, #562717, #6b3320, #562717);
+  --gradient-accent: linear-gradient(90deg, #e76219, #fea712, #fddca9);
+}
+
+/* The retro stripes (red, orange, gold, cream) under the navbar */
+:root[data-theme="retro"] .navbar {
+  border-bottom: none;
+  box-shadow:
+    0 3px 0 #c21717,
+    0 6px 0 #e76219,
+    0 9px 0 #fea712,
+    0 12px 0 #fddca9;
+}
+
+.swatch-mint-blossom {
+  background: linear-gradient(90deg, #db2777, #047857) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #fbcfe8, #ffffff, #a7f3d0);
+}
+
+.swatch-retro {
+  background: linear-gradient(#c21717 0 25%, #e76219 25% 50%, #fea712 50% 75%, #fddca9 75% 100%) bottom / 100% 40%
+      no-repeat,
+    linear-gradient(135deg, #3a170c, #562717, #6b3320);
+}

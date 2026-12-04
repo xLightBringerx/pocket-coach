@@ -26,6 +26,8 @@ export const THEMES = [
   { value: "cotton-candy", label: "Cotton Candy", description: "Light pink and blue with a pink-to-blue accent" },
   { value: "neon", label: "Neon", description: "Purple and teal with a lime-to-neon-yellow accent" },
   { value: "miami-nights", label: "Miami Nights", description: "Deep violet and magenta with a coral-to-yellow accent" },
+  { value: "mint-blossom", label: "Mint Blossom", description: "Light pink, white and mint green" },
+  { value: "retro", label: "Retro '70s", description: "Chocolate brown with red, orange, gold and cream stripes" },
   { value: "system", label: "Match my device", description: "Light or dark, following your phone or computer" },
 ];
 
