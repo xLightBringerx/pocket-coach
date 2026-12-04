@@ -134,7 +134,7 @@ export default function Account() {
                 <span className={`theme-swatch swatch-${theme.value}`} aria-hidden="true" />
                 <span>
                   <strong>{theme.label}</strong>
-                  <span className="muted small">{theme.description}</span>
+                  {/* <span className="muted small">{theme.description}</span> */}
                 </span>
               </label>
             ))}

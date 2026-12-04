@@ -1412,7 +1412,7 @@ summary:focus-visible {
   --color-primary-soft: rgba(242, 210, 122, 0.14);
   --color-on-primary: #1a1405;
   --color-rest-bg: rgba(12, 10, 6, 0.6);
-  --gradient-bg: linear-gradient(135deg, #000000, #1c1607, #3b2f0b, #0a0804);
+  --gradient-bg: linear-gradient(135deg, #000000, #1a1a1a, #3b3b3b, #000000);
   --gradient-accent: linear-gradient(90deg, #a67c00, #d4af37, #fff1c1, #ffffff, #d4af37);
 }
 
@@ -1604,7 +1604,7 @@ summary:focus-visible {
   --color-primary-soft: rgba(255, 155, 85, 0.15);
   --color-on-primary: #2a0a45;
   --color-rest-bg: rgba(30, 10, 52, 0.6);
-    --page-tint: rgba(0, 0, 0, 0.3); /* lighter tint so the bright colors show */
+    --page-tint: rgba(0, 0, 0, 0.2); /* lighter tint so the bright colors show */
   /* Dark violet in the top left, glowing through magenta and hot pink to orange and gold */
   --gradient-bg: linear-gradient(135deg, #1a0640 0%, #2d0a5e 22%, #7a0f9a 42%, #e0168a 58%, #ff3d6e 68%, #ff7a3d 82%, #fbbf24 100%);
   --gradient-accent: linear-gradient(90deg, #f36a78, #f87572, #ff9b55, #ffb458);

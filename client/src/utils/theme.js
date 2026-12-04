@@ -1,7 +1,7 @@
 // The color themes on the Account page. "value" matches the server's list
 // and the [data-theme="..."] blocks in index.css.
 export const THEMES = [
-  { value: "default", label: "PocketCoach", description: "Purple, green and teal with a gold-to-red accent" },
+  { value: "default", label: "Default", description: "Purple, green and teal with a gold-to-red accent" },
   { value: "light", label: "Light", description: "Light background with dark text" },
   {
     value: "high-contrast",
@@ -13,14 +13,14 @@ export const THEMES = [
   { value: "orchid", label: "Orchid Night", description: "Black, purple and teal with a pink-to-teal accent" },
   {
     value: "crimson-forest",
-    label: "Crimson Forest",
+    label: "Watermelon",
     description: "Black with deep red and green, and a red-to-green accent",
   },
   { value: "emerald-gold", label: "Emerald Gold", description: "Black and dark green with a gold accent" },
   { value: "silver", label: "Silver Metallic", description: "Black with a shiny silver accent" },
   { value: "gold", label: "Gold Metallic", description: "Black with a shiny gold-to-white accent" },
   { value: "galaxy", label: "Galaxy", description: "Deep space purples and blues with stars" },
-  { value: "volt", label: "Volt", description: "Black with a lime-to-white accent" },
+  { value: "volt", label: "Voltage", description: "Black with a lime-to-white accent" },
   { value: "bordeaux", label: "Bordeaux", description: "Maroon and grey with cream text and accent" },
   { value: "sunset", label: "Sunset", description: "Purple and red with an orange-to-yellow accent" },
   { value: "cotton-candy", label: "Cotton Candy", description: "Light pink and blue with a pink-to-blue accent" },
@@ -28,7 +28,7 @@ export const THEMES = [
   { value: "miami-nights", label: "Miami Nights", description: "Deep violet and magenta with a coral-to-yellow accent" },
   { value: "mint-blossom", label: "Mint Blossom", description: "Light pink, white and mint green" },
   { value: "retro", label: "Retro '70s", description: "Chocolate brown with red, orange, gold and cream stripes" },
-  { value: "system", label: "Match my device", description: "Light or dark, following your phone or computer" },
+  { value: "system", label: "Match My Device", description: "Light or dark, following your phone or computer" },
 ];
 
 const STORAGE_KEY = "theme";
