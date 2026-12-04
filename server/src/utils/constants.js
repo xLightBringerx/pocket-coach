@@ -5,6 +5,25 @@ const GOALS = ["bodybuilding", "athletic", "lifestyle", "weight-loss"];
 const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 // Color themes a user can pick on the Account page ("system" follows the device's light/dark setting)
-const THEMES = ["default", "light", "high-contrast", "ocean", "system"];
+const THEMES = [
+  "default",
+  "light",
+  "high-contrast",
+  "ocean",
+  "coastal",
+  "orchid",
+  "crimson-forest",
+  "emerald-gold",
+  "silver",
+  "gold",
+  "galaxy",
+  "volt",
+  "bordeaux",
+  "sunset",
+  "cotton-candy",
+  "neon",
+  "miami-nights",
+  "system",
+];
 
 module.exports = { GOALS, WEEK_DAYS, THEMES };

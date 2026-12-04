@@ -114,7 +114,7 @@
   --color-on-primary: #0b1530;
   --color-rest-bg: rgba(8, 20, 38, 0.6);
   --gradient-bg: linear-gradient(135deg, #0b2a6f, #0c3b4a, #0e7c86);
-  --gradient-accent: linear-gradient(90deg, #67e8f9, #a78bfa);
+  --gradient-accent: linear-gradient(90deg, #07e2ff, #7a4dff);
 }
 
 * {
@@ -1340,4 +1340,277 @@ summary:focus-visible {
   .hours-row {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* ---------- More gradient themes (Session 14, Step 3b) ---------- */
+
+:root[data-theme="coastal"] {
+  --color-surface: rgba(7, 25, 48, 0.82);
+  --color-surface-solid: #0a1b33;
+  --color-primary: #fdba74;
+  --color-primary-dark: #ffffff;
+  --color-primary-soft: rgba(253, 186, 116, 0.15);
+  --color-on-primary: #0b1f3a;
+  --color-rest-bg: rgba(7, 25, 48, 0.6);
+  --gradient-bg: linear-gradient(135deg, #0b1f41, #055890, #97fcf4);
+  --gradient-accent: linear-gradient(90deg, #fd7200, #ffaa50, #ffffff);
+}
+
+:root[data-theme="orchid"] {
+  --color-surface: rgba(14, 6, 24, 0.84);
+  --color-surface-solid: #12081f;
+  --color-primary: #f9a8d4;
+  --color-primary-dark: #5eead4;
+  --color-primary-soft: rgba(249, 168, 212, 0.15);
+  --color-on-primary: #14061f;
+  --color-rest-bg: rgba(14, 6, 24, 0.6);
+  --gradient-bg: linear-gradient(135deg, #000000, #3b0764, #134e4a);
+  --gradient-accent: linear-gradient(90deg, #f472b6, #c084fc, #2dd4bf);
+}
+
+:root[data-theme="crimson-forest"] {
+  --color-surface: rgba(10, 10, 10, 0.84);
+  --color-surface-solid: #0d0d0d;
+  --color-primary: #f87171;
+  --color-primary-dark: #4ade80;
+  --color-primary-soft: rgba(248, 113, 113, 0.15);
+  --color-on-primary: #0a0a0a;
+  --color-rest-bg: rgba(10, 10, 10, 0.6);
+  --gradient-bg: linear-gradient(135deg, #0a0a0a, #5e0e0e, #074c24);
+  --gradient-accent: linear-gradient(90deg, #f31616, #f87171, #1c994a);
+}
+
+:root[data-theme="emerald-gold"] {
+  --color-surface: rgba(2, 16, 12, 0.84);
+  --color-surface-solid: #03140f;
+  --color-primary: #f5d76e;
+  --color-primary-dark: #d4af37;
+  --color-primary-soft: rgba(245, 215, 110, 0.14);
+  --color-on-primary: #04130e;
+  --color-rest-bg: rgba(2, 16, 12, 0.6);
+  --gradient-bg: linear-gradient(135deg, #000000, #064e3b, #022c22);
+  --gradient-accent: linear-gradient(90deg, #b8901f, #f5d76e, #d4af37);
+}
+
+:root[data-theme="silver"] {
+  --color-surface: rgba(14, 14, 16, 0.86);
+  --color-surface-solid: #111113;
+  --color-primary: #e5e7eb;
+  --color-primary-dark: #9ca3af;
+  --color-primary-soft: rgba(229, 231, 235, 0.12);
+  --color-on-primary: #111113;
+  --color-rest-bg: rgba(14, 14, 16, 0.6);
+  --gradient-bg: linear-gradient(135deg, #000000, #1f1f23, #3a3a40, #0d0d0f);
+  --gradient-accent: linear-gradient(90deg, #8e9196, #d7d9dc, #ffffff, #b6b9be, #8e9196);
+}
+
+:root[data-theme="gold"] {
+  --color-surface: rgba(12, 10, 6, 0.86);
+  --color-surface-solid: #0f0c06;
+  --color-primary: #f2d27a;
+  --color-primary-dark: #c9a227;
+  --color-primary-soft: rgba(242, 210, 122, 0.14);
+  --color-on-primary: #1a1405;
+  --color-rest-bg: rgba(12, 10, 6, 0.6);
+  --gradient-bg: linear-gradient(135deg, #000000, #1c1607, #3b2f0b, #0a0804);
+  --gradient-accent: linear-gradient(90deg, #a67c00, #d4af37, #fff1c1, #ffffff, #d4af37);
+}
+
+:root[data-theme="galaxy"] {
+  --color-surface: rgba(10, 6, 30, 0.8);
+  --color-surface-solid: #0d0826;
+  --color-primary: #c4b5fd;
+  --color-primary-dark: #f0abfc;
+  --color-primary-soft: rgba(196, 181, 253, 0.15);
+  --color-on-primary: #120a2e;
+  --color-rest-bg: rgba(10, 6, 30, 0.6);
+  --page-tint: rgba(0, 0, 0, 0.35);
+  --gradient-bg: linear-gradient(135deg, #0b0221, #2e1065, #1e1b4b, #0c4a6e);
+  --gradient-accent: linear-gradient(90deg, #a5b4fc, #f0abfc, #67e8f9);
+  /* A starfield: each layer repeats one star in a different-sized tile, so
+     together they scatter stars across the whole page without a visible pattern.
+     The stars sit above the dark tint so they stay bright. */
+  background:
+    radial-gradient(1.5px 1.5px at 29px 23px, #cffafe 50%, transparent 51%) 0 0 / 305px 217px,
+    radial-gradient(1.5px 1.5px at 19px 264px, #ffffff 50%, transparent 51%) 0 0 / 188px 327px,
+    radial-gradient(1.5px 1.5px at 112px 22px, #ffffff 50%, transparent 51%) 0 0 / 159px 184px,
+    radial-gradient(1.5px 1.5px at 20px 294px, #ffffff 50%, transparent 51%) 0 0 / 186px 422px,
+    radial-gradient(1px 1px at 152px 304px, #e0e7ff 50%, transparent 51%) 0 0 / 254px 438px,
+    radial-gradient(1px 1px at 147px 224px, #ffffff 50%, transparent 51%) 0 0 / 165px 253px,
+    radial-gradient(1px 1px at 281px 65px, #ffffff 50%, transparent 51%) 0 0 / 288px 354px,
+    radial-gradient(1px 1px at 302px 151px, #ffffff 50%, transparent 51%) 0 0 / 426px 232px,
+    radial-gradient(1.5px 1.5px at 37px 149px, #ffffff 50%, transparent 51%) 0 0 / 330px 189px,
+    radial-gradient(1.5px 1.5px at 353px 141px, #e0e7ff 50%, transparent 51%) 0 0 / 456px 245px,
+    radial-gradient(1.5px 1.5px at 237px 190px, #ffffff 50%, transparent 51%) 0 0 / 300px 378px,
+    radial-gradient(2px 2px at 129px 25px, #ffffff 50%, transparent 51%) 0 0 / 267px 232px,
+    radial-gradient(1px 1px at 378px 234px, #ffffff 50%, transparent 51%) 0 0 / 408px 393px,
+    radial-gradient(1px 1px at 267px 112px, #ffffff 50%, transparent 51%) 0 0 / 451px 177px,
+    radial-gradient(1.5px 1.5px at 220px 15px, #ffffff 50%, transparent 51%) 0 0 / 315px 217px,
+    radial-gradient(1px 1px at 179px 360px, #ffffff 50%, transparent 51%) 0 0 / 425px 433px,
+    radial-gradient(1.5px 1.5px at 413px 238px, #ffffff 50%, transparent 51%) 0 0 / 444px 394px,
+    radial-gradient(1.5px 1.5px at 175px 38px, #ffffff 50%, transparent 51%) 0 0 / 187px 278px,
+    linear-gradient(var(--page-tint), var(--page-tint)),
+    var(--gradient-bg);
+  background-attachment: fixed;
+}
+
+:root[data-theme="volt"] {
+  --color-surface: rgba(5, 8, 3, 0.86);
+  --color-surface-solid: #070a04;
+  --color-primary: #bef264;
+  --color-primary-dark: #ffffff;
+  --color-primary-soft: rgba(190, 242, 100, 0.14);
+  --color-on-primary: #0a0f05;
+  --color-rest-bg: rgba(5, 8, 3, 0.6);
+  --gradient-bg: linear-gradient(135deg, #000000, #0f1a05, #365314);
+  --gradient-accent: linear-gradient(90deg, #a3e635, #d9f99d, #ffffff);
+}
+
+:root[data-theme="bordeaux"] {
+  --color-text: #fdf6e3;
+  --color-muted: #d9cdbd;
+  --color-surface: rgba(38, 8, 14, 0.84);
+  --color-surface-solid: #2a0a10;
+  --color-primary: #f5e6c8;
+  --color-primary-dark: #c9b8a8;
+  --color-primary-soft: rgba(245, 230, 200, 0.14);
+  --color-on-primary: #3b0a14;
+  --color-rest-bg: rgba(38, 8, 14, 0.6);
+  --gradient-bg: linear-gradient(135deg, #c24d6e, #3f0d12, #3f3f46);
+  --gradient-accent: linear-gradient(90deg, #fdf6e3, #e7d3b0, #b9b2ac);
+}
+
+:root[data-theme="sunset"] {
+  --color-surface: rgba(24, 8, 20, 0.82);
+  --color-surface-solid: #1c0a18;
+  --color-primary: #fdba74;
+  --color-primary-dark: #facc15;
+  --color-primary-soft: rgba(253, 186, 116, 0.15);
+  --color-on-primary: #2a0a1e;
+  --color-rest-bg: rgba(24, 8, 20, 0.6);
+  --gradient-bg: linear-gradient(135deg, #3b0764, #7f1d1d, #9a3412);
+  --gradient-accent: linear-gradient(90deg, #f87171, #fb923c, #facc15);
+}
+
+:root[data-theme="cotton-candy"] {
+  --color-text: #1e293b;
+  --color-muted: #475569;
+  --color-border: rgba(30, 41, 59, 0.2);
+  --color-surface: rgba(255, 255, 255, 0.88);
+  --color-surface-solid: #ffffff;
+  --color-primary: #be185d;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: rgba(190, 24, 93, 0.1);
+  --color-on-primary: #ffffff;
+  --color-error: #9f1239;
+  --color-error-bg: rgba(225, 29, 72, 0.1);
+  --color-success: #065f46;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-warning: #854d0e;
+  --color-warning-bg: rgba(234, 179, 8, 0.18);
+  --color-input-bg: #ffffff;
+  --color-subtle-bg: rgba(30, 41, 59, 0.07);
+  --color-rest-bg: rgba(255, 255, 255, 0.65);
+  --page-tint: rgba(255, 255, 255, 0.25);
+  --gradient-bg: linear-gradient(135deg, #ff69be, #fdf2f8, #dbeafe, #5da6ff);
+  --gradient-accent: linear-gradient(90deg, #db2777, #2563eb);
+  --shadow: 0 8px 24px rgba(30, 41, 59, 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="neon"] {
+  --color-surface: rgba(16, 6, 28, 0.84);
+  --color-surface-solid: #12061e;
+  --color-primary: #d9f99d;
+  --color-primary-dark: #eaff00;
+  --color-primary-soft: rgba(190, 242, 100, 0.14);
+  --color-on-primary: #12061e;
+  --color-rest-bg: rgba(16, 6, 28, 0.6);
+  --gradient-bg: linear-gradient(135deg, #3b0764, #134e4a, #1a2e05);
+  --gradient-accent: linear-gradient(90deg, #a3e635, #eaff00, #2dd4bf);
+}
+
+.swatch-coastal {
+  background: linear-gradient(90deg, #fb923c, #fdba74, #ffffff) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #0b3d91, #0e4f7a, #0f766e);
+}
+
+.swatch-orchid {
+  background: linear-gradient(90deg, #f472b6, #c084fc, #2dd4bf) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #000000, #3b0764, #134e4a);
+}
+
+.swatch-crimson-forest {
+  background: linear-gradient(90deg, #ef4444, #f87171, #4ade80) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #0a0a0a, #450a0a, #052e16);
+}
+
+.swatch-emerald-gold {
+  background: linear-gradient(90deg, #b8901f, #f5d76e, #d4af37) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #000000, #064e3b, #022c22);
+}
+
+.swatch-silver {
+  background: linear-gradient(90deg, #8e9196, #d7d9dc, #ffffff, #b6b9be, #8e9196) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #000000, #1f1f23, #3a3a40, #0d0d0f);
+}
+
+.swatch-gold {
+  background: linear-gradient(90deg, #a67c00, #d4af37, #fff1c1, #ffffff, #d4af37) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #000000, #1c1607, #3b2f0b, #0a0804);
+}
+
+.swatch-galaxy {
+  background: radial-gradient(1px 1px at 8px 9px, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30px 6px, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 20px 20px, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36px 24px, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 12px 27px, #ffffff 50%, transparent 51%),
+    linear-gradient(90deg, #a5b4fc, #f0abfc, #67e8f9) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #0b0221, #2e1065, #1e1b4b, #0c4a6e);
+}
+
+.swatch-volt {
+  background: linear-gradient(90deg, #a3e635, #d9f99d, #ffffff) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #000000, #0f1a05, #365314);
+}
+
+.swatch-bordeaux {
+  background: linear-gradient(90deg, #fdf6e3, #e7d3b0, #b9b2ac) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #4c0519, #3f0d12, #3f3f46);
+}
+
+.swatch-sunset {
+  background: linear-gradient(90deg, #f87171, #fb923c, #facc15) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #3b0764, #7f1d1d, #9a3412);
+}
+
+.swatch-cotton-candy {
+  background: linear-gradient(90deg, #db2777, #2563eb) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #fbcfe8, #fdf2f8, #dbeafe, #bfdbfe);
+}
+
+.swatch-neon {
+  background: linear-gradient(90deg, #a3e635, #eaff00, #2dd4bf) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #3b0764, #134e4a, #1a2e05);
+}
+
+/* Miami Nights: deep violet, purple and magenta, with a coral-to-yellow accent */
+:root[data-theme="miami-nights"] {
+  --color-surface: rgba(30, 10, 52, 0.82);
+  --color-surface-solid: #1e0a34;
+  --color-primary: #ff9b55; /* orange */
+  --color-primary-dark: #f36a78; /* coral pink */
+  --color-primary-soft: rgba(255, 155, 85, 0.15);
+  --color-on-primary: #2a0a45;
+  --color-rest-bg: rgba(30, 10, 52, 0.6);
+    --page-tint: rgba(0, 0, 0, 0.3); /* lighter tint so the bright colors show */
+  /* Dark violet in the top left, glowing through magenta and hot pink to orange and gold */
+  --gradient-bg: linear-gradient(135deg, #1a0640 0%, #2d0a5e 22%, #7a0f9a 42%, #e0168a 58%, #ff3d6e 68%, #ff7a3d 82%, #fbbf24 100%);
+  --gradient-accent: linear-gradient(90deg, #f36a78, #f87572, #ff9b55, #ffb458);
+}
+
+.swatch-miami-nights {
+  background: linear-gradient(90deg, #f36a78, #f87572, #ff9b55, #ffb458) bottom / 100% 30% no-repeat,
+    linear-gradient(135deg, #3b146b, #7b208f, #c9349b);
 }

@@ -9,6 +9,23 @@ export const THEMES = [
     description: "Black, white and bright yellow for the easiest reading",
   },
   { value: "ocean", label: "Ocean", description: "Deep blue and teal with an aqua-to-violet accent" },
+  { value: "coastal", label: "Coastal", description: "Blue and teal with an orange-to-white accent" },
+  { value: "orchid", label: "Orchid Night", description: "Black, purple and teal with a pink-to-teal accent" },
+  {
+    value: "crimson-forest",
+    label: "Crimson Forest",
+    description: "Black with deep red and green, and a red-to-green accent",
+  },
+  { value: "emerald-gold", label: "Emerald Gold", description: "Black and dark green with a gold accent" },
+  { value: "silver", label: "Silver Metallic", description: "Black with a shiny silver accent" },
+  { value: "gold", label: "Gold Metallic", description: "Black with a shiny gold-to-white accent" },
+  { value: "galaxy", label: "Galaxy", description: "Deep space purples and blues with stars" },
+  { value: "volt", label: "Volt", description: "Black with a lime-to-white accent" },
+  { value: "bordeaux", label: "Bordeaux", description: "Maroon and grey with cream text and accent" },
+  { value: "sunset", label: "Sunset", description: "Purple and red with an orange-to-yellow accent" },
+  { value: "cotton-candy", label: "Cotton Candy", description: "Light pink and blue with a pink-to-blue accent" },
+  { value: "neon", label: "Neon", description: "Purple and teal with a lime-to-neon-yellow accent" },
+  { value: "miami-nights", label: "Miami Nights", description: "Deep violet and magenta with a coral-to-yellow accent" },
   { value: "system", label: "Match my device", description: "Light or dark, following your phone or computer" },
 ];
 
