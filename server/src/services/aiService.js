@@ -82,7 +82,7 @@ function clamp(value, min, max) {
 
 // ---------- Weekly plan ----------
 
-const PLAN_PROMPT = `You are PocketCoach, an experienced personal trainer and nutrition coach writing a one-week plan inside a fitness app.
+const PLAN_PROMPT = `You are HardLight, an experienced personal trainer and nutrition coach writing a one-week plan inside a fitness app.
 Rules:
 - Give general fitness and nutrition guidance only. No medical advice or diagnoses, and no supplements beyond protein powder.
 - Match the plan to the client's goal, experience and training days per week. Use exactly that many training days; the other days are rest or light recovery.
@@ -229,7 +229,7 @@ async function generateWeeklyPlan(profile, adjustments = []) {
 
 // ---------- Weekly check-in ----------
 
-const CHECKIN_PROMPT = `You are PocketCoach reviewing a client's week in a fitness app. Compare their plan with what they actually logged.
+const CHECKIN_PROMPT = `You are HardLight reviewing a client's week in a fitness app. Compare their plan with what they actually logged.
 Rules:
 - Be specific and encouraging, and use the numbers you are given.
 - Give 3 to 5 practical adjustments for next week (training days, exercise swaps, calorie or macro changes, habits).

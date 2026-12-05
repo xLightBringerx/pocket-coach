@@ -280,7 +280,7 @@ export default function Onboarding() {
         </label>
 
         <p className="muted small">
-          PocketCoach gives general fitness guidance, not medical advice. Check with a doctor before starting a new
+          HardLight gives general fitness guidance, not medical advice. Check with a doctor before starting a new
           program if you have a health condition.
         </p>
 

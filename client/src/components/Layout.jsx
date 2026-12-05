@@ -14,7 +14,7 @@ export default function Layout() {
       </main>
       <footer className="footer">
         <p>
-          PocketCoach · General fitness guidance, not medical advice. ·{" "}
+          HardLight · General fitness guidance, not medical advice. ·{" "}
           <Link to="/accessibility">Accessibility</Link>
         </p>
       </footer>

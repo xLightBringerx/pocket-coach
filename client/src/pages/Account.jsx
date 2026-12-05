@@ -140,7 +140,7 @@ export default function Account() {
             {themeError}
           </p>
         )}
-        <p className="muted">Pick how PocketCoach looks. It's saved to your account.</p>
+        <p className="muted">Pick how HardLight looks. It's saved to your account.</p>
 
         <fieldset className="theme-group">
           <legend>Color themes</legend>

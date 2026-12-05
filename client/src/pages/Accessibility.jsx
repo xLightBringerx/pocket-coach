@@ -8,7 +8,7 @@ export default function Accessibility() {
 
       <h2>Our goal</h2>
       <p>
-        PocketCoach should work for everyone, including people who use screen readers, keyboard
+        HardLight should work for everyone, including people who use screen readers, keyboard
         navigation, zoom, voice control or other assistive technology. We aim to meet the Web Content
         Accessibility Guidelines (WCAG) 2.2 at Level AA.
       </p>
