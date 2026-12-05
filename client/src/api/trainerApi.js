@@ -37,3 +37,8 @@ export async function updateService(id, data) {
 export async function hideService(id) {
   await api.delete(`/services/${id}`);
 }
+
+// Deletes a service for good (the server keeps a hidden copy if clients booked it before)
+export async function deleteService(id) {
+  await api.delete(`/services/${id}/permanent`);
+}

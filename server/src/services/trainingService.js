@@ -1,6 +1,7 @@
 const Service = require("../models/Service");
 const TrainerProfile = require("../models/TrainerProfile");
 const Category = require("../models/Category");
+const Booking = require("../models/Booking");
 const AppError = require("../utils/AppError");
 
 // Fields a trainer can set; "trainer" always comes from the logged-in user instead
@@ -51,7 +52,9 @@ async function getServiceById(id) {
 
 async function listMyServices(userId) {
   const profile = await getProfileOrFail(userId);
-  return Service.find({ trainer: profile._id }).populate("category", "name").sort({ createdAt: -1 });
+  return Service.find({ trainer: profile._id, isDeleted: { $ne: true } })
+    .populate("category", "name")
+    .sort({ createdAt: -1 });
 }
 
 async function createService(userId, data) {
@@ -64,7 +67,7 @@ async function createService(userId, data) {
 async function getOwnedService(userId, serviceId) {
   const profile = await getProfileOrFail(userId);
   const service = await Service.findById(serviceId);
-  if (!service) throw new AppError("Service not found", 404);
+  if (!service || service.isDeleted) throw new AppError("Service not found", 404);
   if (!service.trainer.equals(profile._id)) {
     throw new AppError("You can only change your own services", 403);
   }
@@ -85,6 +88,28 @@ async function deleteService(userId, serviceId) {
   await service.save();
 }
 
+// Delete for good. Services with booking history are archived instead (hidden everywhere,
+// but kept so clients' past bookings still show the service name).
+async function removeService(userId, serviceId) {
+  const service = await getOwnedService(userId, serviceId);
+
+  const hasOpenBookings = await Booking.exists({ service: service._id, status: { $in: ["pending", "confirmed"] } });
+  if (hasOpenBookings) {
+    throw new AppError(
+      "This service has pending or confirmed bookings. Decline, cancel or complete them first, or hide the service instead.",
+      409
+    );
+  }
+
+  if (await Booking.exists({ service: service._id })) {
+    service.isActive = false;
+    service.isDeleted = true;
+    await service.save();
+  } else {
+    await service.deleteOne();
+  }
+}
+
 module.exports = {
   listServices,
   getServiceById,
@@ -92,4 +117,5 @@ module.exports = {
   createService,
   updateService,
   deleteService,
+  removeService,
 };

@@ -55,4 +55,21 @@ async function deleteService(req, res, next) {
   }
 }
 
-module.exports = { getServices, getService, getMyServices, createService, updateService, deleteService };
+async function removeService(req, res, next) {
+  try {
+    await trainingService.removeService(req.user._id, req.params.id);
+    res.json({ message: "Service deleted" });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  getServices,
+  getService,
+  getMyServices,
+  createService,
+  updateService,
+  deleteService,
+  removeService,
+};

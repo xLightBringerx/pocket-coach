@@ -1739,3 +1739,19 @@ summary:focus-visible {
 .theme-group .muted.small {
   margin: 0 0 4px;
 }
+
+/* Delete buttons: outlined in the error color so they stand apart from Edit and Hide */
+.btn-danger {
+  background: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-error-bg);
+}
+
+/* An error about one service, shown right under it */
+.manage-error {
+  flex-basis: 100%;
+}

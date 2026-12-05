@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useApiData from "../hooks/useApiData";
-import { createService, fetchMyServices, fetchMyTrainerProfile, hideService, updateService } from "../api/trainerApi";
+import {
+  createService,
+  deleteService,
+  fetchMyServices,
+  fetchMyTrainerProfile,
+  hideService,
+  updateService,
+} from "../api/trainerApi";
 import { fetchCategories } from "../api/catalogApi";
 import { getErrorMessage } from "../api/client";
 import { GOALS, GOAL_LABELS, formatDuration, formatPrice } from "../utils/format";
@@ -33,7 +40,7 @@ export default function TrainerServices() {
   const { data, error, loading } = useApiData(loadPage, `services-${version}`);
   const [editing, setEditing] = useState(null); // null, "new", or the service being edited
   const [message, setMessage] = useState("");
-  const [actionError, setActionError] = useState("");
+  const [actionError, setActionError] = useState({ id: null, text: "" }); // shown under the service it's about
   const [busy, setBusy] = useState(false);
 
   if (loading) return <p className="page-message">Loading...</p>;
@@ -60,7 +67,7 @@ export default function TrainerServices() {
 
   function startEditing(service) {
     setMessage("");
-    setActionError("");
+    setActionError({ id: null, text: "" });
     setEditing(service);
   }
 
@@ -76,7 +83,7 @@ export default function TrainerServices() {
       return;
     }
     setMessage("");
-    setActionError("");
+    setActionError({ id: null, text: "" });
     setBusy(true);
     try {
       if (visible) await updateService(service._id, { isActive: true });
@@ -84,7 +91,27 @@ export default function TrainerServices() {
       setMessage(visible ? `"${service.title}" is visible again.` : `"${service.title}" is hidden.`);
       reload();
     } catch (err) {
-      setActionError(getErrorMessage(err));
+      setActionError({ id: service._id, text: getErrorMessage(err) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Remove a service for good, after the trainer confirms
+  async function handleDelete(service) {
+    const sure = window.confirm(
+      `Delete "${service.title}" for good? This can't be undone. Clients who booked it before will still see it in their booking history.`
+    );
+    if (!sure) return;
+    setMessage("");
+    setActionError({ id: null, text: "" });
+    setBusy(true);
+    try {
+      await deleteService(service._id);
+      setMessage(`"${service.title}" was deleted.`);
+      reload();
+    } catch (err) {
+      setActionError({ id: service._id, text: getErrorMessage(err) });
     } finally {
       setBusy(false);
     }
@@ -107,11 +134,6 @@ export default function TrainerServices() {
       {message && (
         <p className="alert alert-success" role="status">
           {message}
-        </p>
-      )}
-      {actionError && (
-        <p className="alert alert-error" role="alert">
-          {actionError}
         </p>
       )}
       {!data.profile.approved && (
@@ -169,7 +191,20 @@ export default function TrainerServices() {
                 >
                   {service.isActive ? "Hide" : "Show again"}
                 </button>
+                <button
+                  className="btn btn-danger btn-small"
+                  disabled={busy}
+                  onClick={() => handleDelete(service)}
+                  aria-label={`Delete ${service.title}`}
+                >
+                  Delete
+                </button>
               </div>
+              {actionError.id === service._id && (
+                <p className="alert alert-error manage-error" role="alert">
+                  {actionError.text}
+                </p>
+              )}
             </li>
           ))}
         </ul>
