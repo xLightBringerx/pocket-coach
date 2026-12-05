@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = "support@example.com"; // replace with your PocketCoach support email
+const CONTACT_EMAIL = "support@example.com"; // replace with your HardLight support email
 
 export default function Accessibility() {
   return (
