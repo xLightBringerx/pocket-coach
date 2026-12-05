@@ -1,5 +1,5 @@
 /* ==========================================================
-   PocketCoach theme
+   HardLight theme
    Background: purple -> dark green -> teal
    Accent:     gold -> red (headings, logo, buttons)
    Surfaces:   dark "glass" cards and bars
@@ -1385,7 +1385,7 @@ summary:focus-visible {
   --color-on-primary: #04130e;
   --color-rest-bg: rgba(2, 16, 12, 0.6);
   --gradient-bg: linear-gradient(135deg, #000000, #064e3b, #022c22);
-  --gradient-accent: linear-gradient(90deg, #b8901f, #f5d76e, #d4af37);
+  --gradient-accent: linear-gradient(90deg, #b8901f, #f5d76e, #fffcf1, #fff3c8, #f5d76e, #d4af37);
 }
 
 :root[data-theme="silver"] {
