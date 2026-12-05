@@ -36,6 +36,15 @@ async function addWater(req, res, next) {
   }
 }
 
+async function addSleep(req, res, next) {
+  try {
+    const log = await logService.logSleep(req.user._id, req.body);
+    res.json({ log }); // 200, because saving again updates the same night
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function removeLog(req, res, next) {
   try {
     await logService.deleteLog(req.user._id, req.params.id);
@@ -45,4 +54,4 @@ async function removeLog(req, res, next) {
   }
 }
 
-module.exports = { getWeekLogs, addWorkout, addMeal, addWater, removeLog };
+module.exports = { getWeekLogs, addWorkout, addMeal, addWater, addSleep, removeLog };

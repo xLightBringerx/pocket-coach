@@ -29,4 +29,7 @@ const THEMES = [
   "system",
 ];
 
-module.exports = { GOALS, WEEK_DAYS, THEMES };
+// Sleep goal: 8 hours a night (56 a week). General guidance, not medical advice.
+const SLEEP_GOAL_HOURS = 8;
+
+module.exports = { GOALS, WEEK_DAYS, THEMES, SLEEP_GOAL_HOURS };

@@ -31,6 +31,19 @@ describe("Workout and meal logs", () => {
     expect(res.status).toBe(400);
   });
 
+    test("logs sleep for a night, saving again replaces it, and rejects impossible hours", async () => {
+    const first = await post("sleep", { date: MONDAY, hours: 7 });
+    expect(first.status).toBe(200);
+    expect(first.body.log.sleepHours).toBe(7);
+
+    const again = await post("sleep", { date: MONDAY, hours: 6.5 });
+    expect(again.body.log._id).toBe(first.body.log._id); // same night, updated
+    expect(again.body.log.sleepHours).toBe(6.5);
+
+    const tooMuch = await post("sleep", { date: MONDAY, hours: 30 });
+    expect(tooMuch.status).toBe(400);
+  });
+
   test("logs a meal with carbs and fat", async () => {
     const res = await post("meal", { date: MONDAY, mealName: "Chicken and rice", calories: 650, proteinG: 45, carbsG: 70, fatG: 15 });
     expect(res.status).toBe(201);

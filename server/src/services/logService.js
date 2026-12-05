@@ -66,10 +66,26 @@ async function logWater(userId, { date, amountMl }) {
   return Log.create({ user: userId, date, type: "water", amountMl: amount });
 }
 
+// Hours slept the night before this date. Saving again for the same date replaces it.
+async function logSleep(userId, { date, hours }) {
+  checkDate(date);
+  const value = Number(hours);
+  if (!Number.isFinite(value) || value < 0.5 || value > 16) {
+    throw new AppError("Sleep must be between 0.5 and 16 hours", 400);
+  }
+  const sleepHours = Math.round(value * 4) / 4; // to the nearest quarter hour
+
+  return Log.findOneAndUpdate(
+    { user: userId, date, type: "sleep" },
+    { $set: { sleepHours } },
+    { returnDocument: "after", upsert: true, runValidators: true }
+  );
+}
+
 async function deleteLog(userId, logId) {
   const log = await Log.findOne({ _id: logId, user: userId }); // only your own logs
   if (!log) throw new AppError("Log entry not found", 404);
   await log.deleteOne();
 }
 
-module.exports = { listWeekLogs, logWorkout, logMeal, logWater, deleteLog };
+module.exports = { listWeekLogs, logWorkout, logMeal, logWater, logSleep, deleteLog };

@@ -42,6 +42,10 @@ const checkInSchema = new mongoose.Schema(
     waterDaysLogged: Number,
     avgWaterMl: Number,
     waterTargetMl: Number,
+    sleepNightsLogged: Number,
+    totalSleepHours: Number,
+    avgSleepHours: Number,
+    sleepGoalHours: Number, // for the whole week (8 hours x 7 nights)
     // Optional body stats the client entered at check-in (always kg)
     weightKg: Number,
     bodyFatPct: Number,

@@ -234,6 +234,7 @@ Rules:
 - Be specific and encouraging, and use the numbers you are given.
 - Give 3 to 5 practical adjustments for next week (training days, exercise swaps, calorie or macro changes, habits).
 - If little was logged, focus on small, realistic steps to build the habit.
+- Sleep: the goal is 8 hours a night. If sleep was logged and averages under 7 hours, plan for recovery next week: fewer hard sessions or a little less volume, plus one practical sleep habit. If short sleep seems to be a regular thing, suggest mentioning it to a doctor. Never shame, and if sleep wasn't logged, don't ask for it.
 - A "?" in the meal log means the client didn't know that number. That's fine: don't treat it as zero or ask them to fill it in.
 - If weight or body fat is shared, mention the trend calmly and only as it relates to the client's goal. Never shame, never suggest crash diets or eating below 1,200 kcal a day. If body stats aren't shared, don't ask for them.
 - General fitness guidance only, no medical advice.
@@ -301,6 +302,7 @@ async function generateCheckIn(profile, plan, stats, logs) {
       `- Days with meals logged: ${stats.mealDaysLogged}`,
       `- Average on logged days: ${stats.avgCalories} kcal, ${stats.avgProteinG} g protein, ${stats.avgCarbsG} g carbs, ${stats.avgFatG} g fat`,
       `- Water: ${stats.waterDaysLogged ? `${stats.avgWaterMl} ml a day on average over ${stats.waterDaysLogged} logged days` : "not logged"} (daily target ${stats.waterTargetMl} ml)`,
+      `- Sleep: ${stats.sleepNightsLogged ? `${stats.totalSleepHours} hours over ${stats.sleepNightsLogged} logged nights (average ${stats.avgSleepHours} a night)` : "not logged"} (goal 8 hours a night, ${stats.sleepGoalHours} a week)`,
       describeBodyStats(stats),
       `Workout log:\n${workoutLines}`,
       `Meal log:\n${mealLines}`,

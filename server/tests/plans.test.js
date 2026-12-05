@@ -70,6 +70,21 @@ describe("Check-in with optional body stats", () => {
     expect(res.body.user.profile.weightKg).toBe(79.8);
   });
 
+    test("totals the week's sleep against the 56-hour goal", async () => {
+    const logSleep = (date, hours) =>
+      request(app).post("/api/logs/sleep").set("Authorization", `Bearer ${client.token}`).send({ date, hours });
+    await logSleep("2030-01-07", 7);
+    await logSleep("2030-01-08", 6.5);
+
+    const res = await checkIn({});
+    expect(res.status).toBe(200);
+    expect(res.body.plan.checkIn.sleepNightsLogged).toBe(2);
+    expect(res.body.plan.checkIn.totalSleepHours).toBe(13.5);
+    expect(res.body.plan.checkIn.avgSleepHours).toBe(6.8);
+    expect(res.body.plan.checkIn.sleepGoalHours).toBe(56);
+  });
+
+
   test("rejects an impossible body fat number (400)", async () => {
     const res = await checkIn({ bodyFatPct: 95 });
     expect(res.status).toBe(400);

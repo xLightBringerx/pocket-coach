@@ -4,6 +4,7 @@ const aiService = require("./aiService");
 const logService = require("./logService");
 const { lbsToKg } = require("../utils/units");
 const { waterTargetMl } = require("../utils/hydration");
+const { SLEEP_GOAL_HOURS } = require("../utils/constants");
 
 // Stops repeated clicks on Regenerate or Check in (each call costs money)
 const COOLDOWN_SEC = 60;
@@ -71,6 +72,8 @@ function buildStats(plan, logs, profile) {
   const totalWater = waterLogs.reduce((sum, l) => sum + (l.amountMl || 0), 0);
   const trainingDays = plan.days.filter((d) => !d.isRest);
   const mealDays = new Set(mealLogs.map((l) => l.date)).size;
+  const sleepLogs = logs.filter((l) => l.type === "sleep");
+  const totalSleep = sleepLogs.reduce((sum, l) => sum + (l.sleepHours || 0), 0);
 
   // Daily average of one number, using only meals where it was filled in
   // (blank boxes mean "don't know", so they don't drag the average down)
@@ -93,6 +96,10 @@ function buildStats(plan, logs, profile) {
     waterDaysLogged: waterDays,
     avgWaterMl: waterDays ? Math.round(totalWater / waterDays) : 0,
     waterTargetMl: waterTargetMl(profile?.weightKg),
+    sleepNightsLogged: sleepLogs.length,
+    totalSleepHours: Math.round(totalSleep * 10) / 10,
+    avgSleepHours: sleepLogs.length ? Math.round((totalSleep / sleepLogs.length) * 10) / 10 : 0,
+    sleepGoalHours: SLEEP_GOAL_HOURS * 7,
   };
 }
 
