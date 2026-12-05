@@ -27,6 +27,25 @@ export default function Dashboard() {
 
         <UpcomingBookings />
 
+        {user.role === "trainer" && (
+          <>
+            <div className="card">
+              <h2 className="card-title">Trainer profile</h2>
+              <p className="muted">Your bio, specialties and the weekly hours clients can book.</p>
+              <Link to="/trainer/profile" className="btn btn-outline">
+                Edit profile and hours
+              </Link>
+            </div>
+            <div className="card">
+              <h2 className="card-title">My services</h2>
+              <p className="muted">Add, edit or hide the sessions clients can book with you.</p>
+              <Link to="/trainer/services" className="btn btn-primary">
+                Manage services
+              </Link>
+            </div>
+          </>
+        )}
+
         {isClient && user.onboardingComplete && (
           <>
             <div className="card">

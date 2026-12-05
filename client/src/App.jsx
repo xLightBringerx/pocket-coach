@@ -18,6 +18,8 @@ import Plan from "./pages/Plan";
 import Log from "./pages/Log";
 import NotFound from "./pages/NotFound";
 import Accessibility from "./pages/Accessibility";
+import TrainerProfileEdit from "./pages/TrainerProfileEdit";
+import TrainerServices from "./pages/TrainerServices";
 
 export default function App() {
   return (
@@ -47,6 +49,12 @@ export default function App() {
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/log" element={<Log />} />
+        </Route>
+
+        {/* Trainers only */}
+        <Route element={<ProtectedRoute roles={["trainer"]} />}>
+          <Route path="/trainer/profile" element={<TrainerProfileEdit />} />
+          <Route path="/trainer/services" element={<TrainerServices />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

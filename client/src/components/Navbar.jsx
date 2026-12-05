@@ -20,7 +20,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={closeMenu}>
-          HardLight
+          PocketCoach
         </Link>
 
         <button
@@ -56,6 +56,16 @@ export default function Navbar() {
                   </NavLink>
                   <NavLink to="/log" onClick={closeMenu}>
                     Log
+                  </NavLink>
+                </>
+              )}
+              {user.role === "trainer" && (
+                <>
+                  <NavLink to="/trainer/services" onClick={closeMenu}>
+                    My services
+                  </NavLink>
+                  <NavLink to="/trainer/profile" onClick={closeMenu}>
+                    Trainer profile
                   </NavLink>
                 </>
               )}
