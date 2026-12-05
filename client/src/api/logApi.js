@@ -23,3 +23,9 @@ export async function logWater(data) {
   const res = await api.post("/logs/water", data);
   return res.data.log;
 }
+
+// Hours slept the night before this date (saving again replaces it)
+export async function logSleep(data) {
+  const res = await api.post("/logs/sleep", data);
+  return res.data.log;
+}

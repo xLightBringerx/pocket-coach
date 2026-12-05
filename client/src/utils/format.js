@@ -140,3 +140,12 @@ export function waterTargetMl(weightKg) {
 export function formatWater(ml, units = "imperial") {
   return units === "metric" ? `${Math.round(ml)} ml` : `${Math.round(ml / ML_PER_OZ)} oz`;
 }
+
+// ---------- Sleep ----------
+export const SLEEP_GOAL_HOURS = 8; // a night, same as the server
+export const SHORT_NIGHT_HOURS = 6; // under this, the Log page suggests an easier workout
+
+// 7.5 -> "7.5 hours", 1 -> "1 hour"
+export function formatSleep(hours) {
+  return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+}

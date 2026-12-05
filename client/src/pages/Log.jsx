@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import useApiData from "../hooks/useApiData";
 import useAuth from "../hooks/useAuth";
 import WaterCard from "../components/WaterCard";
+import SleepCard from "../components/SleepCard";
 import { fetchCurrentPlan } from "../api/planApi";
-import { deleteLog, fetchWeekLogs, logMeal, logWater, logWorkout } from "../api/logApi";
+import { deleteLog, fetchWeekLogs, logMeal, logSleep, logWater, logWorkout } from "../api/logApi";
 import { getErrorMessage } from "../api/client";
-import { addDaysTo, dayNameOf, formatDate, todayString } from "../utils/format";
+import { SHORT_NIGHT_HOURS, addDaysTo, dayNameOf, formatDate, formatSleep, todayString } from "../utils/format";
 
 const EMPTY_MEAL = { mealName: "", calories: "", proteinG: "", carbsG: "", fatG: "" };
 
@@ -25,7 +26,7 @@ export default function Log() {
   const weekStart = plan?.weekStart || "";
   const { data: logs } = useApiData(
     () => (weekStart ? fetchWeekLogs(weekStart) : Promise.resolve([])),
-    `${weekStart}|${version}`, // reload after every change
+    `${weekStart}|${version}` // reload after every change
   );
   const [chosenDate, setChosenDate] = useState("");
   const [meal, setMeal] = useState(EMPTY_MEAL);
@@ -62,6 +63,8 @@ export default function Log() {
   const workoutLogs = dayLogs.filter((l) => l.type === "workout");
   const mealLogs = dayLogs.filter((l) => l.type === "meal");
   const waterLogs = dayLogs.filter((l) => l.type === "water");
+  const sleepLog = dayLogs.find((l) => l.type === "sleep");
+  const shortNight = sleepLog && sleepLog.sleepHours < SHORT_NIGHT_HOURS;
   const total = (field) => mealLogs.reduce((sum, l) => sum + (l[field] || 0), 0);
   const exercises = planDay && !planDay.isRest ? planDay.exercises : [];
   const doneCount = exercises.filter((ex) => workoutLogs.some((l) => l.exerciseId === ex.exerciseId)).length;
@@ -92,6 +95,14 @@ export default function Log() {
   function undoWater() {
     const last = waterLogs[waterLogs.length - 1]; // logs come back oldest first
     if (last) run(() => deleteLog(last._id));
+  }
+
+  function saveSleep(hours) {
+    run(() => logSleep({ date, hours }));
+  }
+
+  function removeSleep() {
+    if (sleepLog) run(() => deleteLog(sleepLog._id));
   }
 
   function handleMealSubmit(e) {
@@ -135,45 +146,59 @@ export default function Log() {
       )}
 
       <div className="detail-grid">
-        <section className="card">
-          <div className="day-header">
-            <h2>Workout</h2>
-            <span className="badge">{exercises.length ? planDay.focus : "Rest"}</span>
-          </div>
+        <div className="stack">
+          <section className="card">
+            <div className="day-header">
+              <h2>Workout</h2>
+              <span className="badge">{exercises.length ? planDay.focus : "Rest"}</span>
+            </div>
 
-          {exercises.length === 0 ? (
-            <p className="muted">Rest day. Light walking and stretching are fine. Your food and water goals below still count today.</p>
-          ) : (
-            <>
-              <ul className="check-list">
-                {exercises.map((ex, index) => {
-                  const done = workoutLogs.some((l) => l.exerciseId === ex.exerciseId);
-                  return (
-                    <li key={`${ex.exerciseId}-${index}`}>
-                      <label className="check-item">
-                        <input
-                          type="checkbox"
-                          checked={done}
-                          disabled={busy}
-                          onChange={() => toggleExercise(ex.exerciseId)}
-                        />
-                        <span>
-                          <strong>{ex.name}</strong>{" "}
-                          <span className="muted small">
-                            {ex.sets} × {ex.reps}
-                          </span>
-                        </span>
-                      </label>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="muted small">
-                {doneCount} of {exercises.length} exercises done
+            {/* Sleep shapes the day: after a short night, suggest an easier session */}
+            {shortNight && exercises.length > 0 && (
+              <p className="alert alert-warning">
+                You slept {formatSleep(sleepLog.sleepHours)} last night. If you feel tired, take today easier: fewer
+                sets or lighter weights are fine.
               </p>
-            </>
-          )}
-        </section>
+            )}
+
+            {exercises.length === 0 ? (
+              <p className="muted">
+                Rest day. Light walking and stretching are fine. Your food and water goals below still count today.
+              </p>
+            ) : (
+              <>
+                <ul className="check-list">
+                  {exercises.map((ex, index) => {
+                    const done = workoutLogs.some((l) => l.exerciseId === ex.exerciseId);
+                    return (
+                      <li key={`${ex.exerciseId}-${index}`}>
+                        <label className="check-item">
+                          <input
+                            type="checkbox"
+                            checked={done}
+                            disabled={busy}
+                            onChange={() => toggleExercise(ex.exerciseId)}
+                          />
+                          <span>
+                            <strong>{ex.name}</strong>{" "}
+                            <span className="muted small">
+                              {ex.sets} × {ex.reps}
+                            </span>
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="muted small">
+                  {doneCount} of {exercises.length} exercises done
+                </p>
+              </>
+            )}
+          </section>
+
+          <SleepCard sleepLog={sleepLog} busy={busy} onSave={saveSleep} onRemove={removeSleep} />
+        </div>
 
         <div className="stack">
           <section className="card">

@@ -93,7 +93,7 @@ export default function CheckInCard({ plan, onUpdated }) {
 
       {!checkIn ? (
         <p className="muted">
-          Log your workouts, meals and water during the week, then run a check-in. Your coach reviews how it went and
+          Log your workouts, meals, water, and sleep during the week, then run a check-in. Your coach reviews how it went and
           suggests changes for next week's plan.
         </p>
       ) : (
@@ -126,6 +126,15 @@ export default function CheckInCard({ plan, onUpdated }) {
                 </span>
                 <span className="muted small">
                   Avg water a day (goal {formatWater(checkIn.waterTargetMl, user.profile?.units)})
+                </span>
+              </div>
+            )}
+            {checkIn.sleepGoalHours > 0 && (
+              <div className="stat">
+                <span className="stat-value">{checkIn.sleepNightsLogged ? `${checkIn.totalSleepHours} h` : "-"}</span>
+                <span className="muted small">
+                  Sleep this week (goal {checkIn.sleepGoalHours} h
+                  {checkIn.sleepNightsLogged ? `, avg ${checkIn.avgSleepHours} h a night` : ""})
                 </span>
               </div>
             )}
