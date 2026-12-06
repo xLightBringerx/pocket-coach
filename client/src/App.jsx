@@ -20,6 +20,7 @@ import NotFound from "./pages/NotFound";
 import Accessibility from "./pages/Accessibility";
 import TrainerProfileEdit from "./pages/TrainerProfileEdit";
 import TrainerServices from "./pages/TrainerServices";
+import BodyProfile from "./pages/BodyProfile";
 
 export default function App() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/book/:serviceId" element={<BookService />} />
           <Route path="/bookings/:id/reschedule" element={<RescheduleBooking />} />
           <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/body" element={<BodyProfile />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/log" element={<Log />} />
         </Route>

@@ -73,11 +73,14 @@ export default function Onboarding() {
     try {
       const updatedUser = await saveProfile(form);
       updateUser(updatedUser);
-      // Saving doesn't change a plan that's already built, so say how to update it
-      const message = user.onboardingComplete
-        ? "Profile saved! Click Regenerate to rebuild this week's plan with your changes."
-        : "Profile saved! Now let your AI coach build this week's plan.";
-      navigate("/plan", { state: { message } });
+            if (user.onboardingComplete) {
+        // Saving doesn't change a plan that's already built, so say how to update it
+        const message = "Profile saved! Click Regenerate to rebuild this week's plan with your changes.";
+        navigate("/plan", { state: { message } });
+      } else {
+        // First time: next is the optional Body and movement step
+        navigate("/body", { state: { firstTime: true } });
+      }
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {

@@ -178,6 +178,18 @@ export default function Account() {
           </Link>
         </section>
       )}
+      
+      {user.role === "client" && (
+        <section className="card plan-section">
+          <h2>Body and movement</h2>
+          <p className="muted">
+            Injuries, mobility and training preferences your coach works around. It's private and stored encrypted.
+          </p>
+          <Link to="/body" className="btn btn-outline">
+            Edit body and movement
+          </Link>
+        </section>
+      )}
     </>
   );
 }

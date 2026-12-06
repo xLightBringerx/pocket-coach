@@ -1755,3 +1755,44 @@ summary:focus-visible {
 .manage-error {
   flex-basis: 100%;
 }
+
+/* ---------- Body and movement ---------- */
+.body-form .card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.body-form .card h2 {
+  margin: 0;
+}
+
+.body-form .chip-row {
+  margin: 0;
+}
+
+/* One injury: a bordered box with its own fields */
+.injury-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.injury-item > legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.body-form ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 560px) {
+  .body-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
