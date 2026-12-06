@@ -2,6 +2,7 @@ const Plan = require("../models/Plan");
 const AppError = require("../utils/AppError");
 const aiService = require("./aiService");
 const logService = require("./logService");
+const bodyService = require("./bodyService");
 const { lbsToKg } = require("../utils/units");
 const { waterTargetMl } = require("../utils/hydration");
 const { SLEEP_GOAL_HOURS } = require("../utils/constants");
@@ -45,7 +46,8 @@ async function generatePlan(user) {
   }
 
   const adjustments = await findAdjustmentsToApply(user._id, existing);
-  const planData = await aiService.generateWeeklyPlan(user.profile, adjustments);
+  const bodyProfile = await bodyService.getMyBody(user._id); // injuries, mobility and so on, or null
+  const planData = await aiService.generateWeeklyPlan(user.profile, adjustments, bodyProfile);
 
   // Create this week's plan or replace it; a new plan starts with no check-in
   return Plan.findOneAndUpdate(
@@ -152,7 +154,8 @@ async function runCheckIn(user, body = {}) {
     previousWeightKg: bodyStats.weightKg ? await previousStat(user._id, plan.weekStart, "weightKg") : undefined,
     previousBodyFatPct: bodyStats.bodyFatPct ? await previousStat(user._id, plan.weekStart, "bodyFatPct") : undefined,
   };
-  const result = await aiService.generateCheckIn(user.profile, plan, { ...stats, ...trend }, logs);
+  const bodyProfile = await bodyService.getMyBody(user._id);
+  const result = await aiService.generateCheckIn(user.profile, plan, { ...stats, ...trend }, logs, bodyProfile);
 
   plan.checkIn = { ...stats, ...result, createdAt: new Date() };
   await plan.save();
