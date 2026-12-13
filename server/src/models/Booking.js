@@ -16,6 +16,10 @@ const bookingSchema = new mongoose.Schema(
     price: { type: Number, required: true, min: 0 },
     status: { type: String, enum: STATUSES, default: "pending" },
     notes: { type: String, trim: true, maxlength: 500, default: "" },
+    // "Clear" on the Past and cancelled list hides a booking for that person only.
+    // The booking itself is kept: the other person still sees it, and it's part of the history.
+    hiddenByClient: { type: Boolean, default: false },
+    hiddenByTrainer: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

@@ -2,7 +2,7 @@ const Booking = require("../models/Booking");
 const Service = require("../models/Service");
 const TrainerProfile = require("../models/TrainerProfile");
 const AppError = require("../utils/AppError");
-const { DATE_PATTERN, TIME_PATTERN, toMinutes, toTime, dayOfWeek, startDateTime } = require("../utils/time");
+const { DATE_PATTERN, TIME_PATTERN, toMinutes, toTime, dayOfWeek, startDateTime, addDays } = require("../utils/time");
 
 const SLOT_STEP_MIN = 30; // offer a start time every 30 minutes
 const ACTIVE_STATUSES = ["pending", "confirmed"]; // these block a time slot
@@ -86,18 +86,22 @@ async function createBooking(clientId, { serviceId, date, startTime, notes = "" 
   });
 }
 
-// Clients see bookings they made; trainers see bookings made with them
-async function listMyBookings(user) {
-  let filter;
+// Which bookings are this user's, and which field marks one as cleared from their list
+async function myBookingsFilter(user) {
   if (user.role === "trainer") {
     const profile = await TrainerProfile.findOne({ user: user._id });
-    if (!profile) return [];
-    filter = { trainer: profile._id };
-  } else {
-    filter = { client: user._id };
+    if (!profile) return null;
+    return { filter: { trainer: profile._id }, hiddenField: "hiddenByTrainer" };
   }
+  return { filter: { client: user._id }, hiddenField: "hiddenByClient" };
+}
 
-  return Booking.find(filter)
+// Clients see bookings they made; trainers see bookings made with them (minus any they cleared)
+async function listMyBookings(user) {
+  const mine = await myBookingsFilter(user);
+  if (!mine) return [];
+
+  return Booking.find({ ...mine.filter, [mine.hiddenField]: { $ne: true } })
     .populate("service", "title")
     .populate("client", "name email photo")
     .populate({ path: "trainer", select: "user location", populate: { path: "user", select: "name photo" } })
@@ -174,7 +178,27 @@ async function updateBookingStatus(user, bookingId, newStatus) {
   return booking.save();
 }
 
+// "Clear" on the Past and cancelled list: hides those bookings from this user's list only.
+// Finished bookings (declined, cancelled, completed) always qualify. A pending or confirmed one only
+// qualifies once its date is 2+ days ago, so time zone differences can never hide an upcoming session.
+async function clearPastBookings(user) {
+  const mine = await myBookingsFilter(user);
+  if (!mine) return 0;
+
+  const today = new Date().toISOString().slice(0, 10);
+  const result = await Booking.updateMany(
+    {
+      ...mine.filter,
+      [mine.hiddenField]: { $ne: true },
+      $or: [{ status: { $nin: ACTIVE_STATUSES } }, { date: { $lt: addDays(today, -1) } }],
+    },
+    { $set: { [mine.hiddenField]: true } }
+  );
+  return result.modifiedCount;
+}
+
 module.exports = {
+  clearPastBookings,
   getAvailableSlots,
   createBooking,
   listMyBookings,

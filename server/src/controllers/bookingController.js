@@ -57,7 +57,17 @@ async function updateBookingStatus(req, res, next) {
   }
 }
 
+async function clearPastBookings(req, res, next) {
+  try {
+    const cleared = await bookingService.clearPastBookings(req.user);
+    res.json({ cleared });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
+  clearPastBookings,
   getSlots,
   createBooking,
   getMyBookings,
