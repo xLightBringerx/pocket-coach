@@ -1796,3 +1796,12 @@ summary:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Clear past bookings ---------- */
+.clear-bookings {
+  margin-top: 24px;
+}
+
+.clear-bookings p {
+  margin: 8px 0 0;
+}

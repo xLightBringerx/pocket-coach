@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import { saveProfile } from "../api/profileApi";
 import { getErrorMessage } from "../api/client";
@@ -91,7 +91,15 @@ export default function Onboarding() {
   return (
     <div className="auth-page">
       <form className="card auth-card onboarding-card" onSubmit={handleSubmit}>
-        <h1>{user.onboardingComplete ? "Update your profile" : "Tell us about you"}</h1>
+                {/* When editing, a way back to the plan, like the one on the Daily log page */}
+        <div className="plan-header">
+          <h1>{user.onboardingComplete ? "Update your profile" : "Tell us about you"}</h1>
+          {user.onboardingComplete && (
+            <Link to="/plan" className="btn btn-outline">
+              Plan and check-in
+            </Link>
+          )}
+        </div>
         <p className="muted">Your AI coach uses this to build your weekly workout and diet plan.</p>
 
         <fieldset>

@@ -133,27 +133,6 @@ export default function Account() {
         <p className="muted small">JPG, PNG or WebP. It's cropped to a square and resized automatically.</p>
       </section>
 
-      <section className="card plan-section">
-        <h2>Color theme</h2>
-        {themeError && (
-          <p className="alert alert-error" role="alert">
-            {themeError}
-          </p>
-        )}
-        <p className="muted">Pick how HardLight looks. It's saved to your account.</p>
-
-        <fieldset className="theme-group">
-          <legend>Color themes</legend>
-          <div className="theme-options">{FUN_THEMES.map(renderThemeOption)}</div>
-        </fieldset>
-
-        <fieldset className="theme-group">
-          <legend>Accessibility and device</legend>
-          <p className="muted small">Plain, easy-to-read themes, or let your phone or computer choose light or dark.</p>
-          <div className="theme-options">{EASY_THEMES.map(renderThemeOption)}</div>
-        </fieldset>
-      </section>
-
       {user.role === "trainer" && (
         <section className="card plan-section">
           <h2>Trainer profile</h2>
@@ -178,7 +157,7 @@ export default function Account() {
           </Link>
         </section>
       )}
-      
+
       {user.role === "client" && (
         <section className="card plan-section">
           <h2>Body and movement</h2>
@@ -190,6 +169,27 @@ export default function Account() {
           </Link>
         </section>
       )}
+
+      <section className="card plan-section">
+        <h2>Color theme</h2>
+        {themeError && (
+          <p className="alert alert-error" role="alert">
+            {themeError}
+          </p>
+        )}
+        <p className="muted">Pick how HardLight looks. It's saved to your account.</p>
+
+        <fieldset className="theme-group">
+          <legend>Color themes</legend>
+          <div className="theme-options">{FUN_THEMES.map(renderThemeOption)}</div>
+        </fieldset>
+
+        <fieldset className="theme-group">
+          <legend>Accessibility and device</legend>
+          <p className="muted small">Plain, easy-to-read themes, or let your phone or computer choose light or dark.</p>
+          <div className="theme-options">{EASY_THEMES.map(renderThemeOption)}</div>
+        </fieldset>
+      </section>
     </>
   );
 }

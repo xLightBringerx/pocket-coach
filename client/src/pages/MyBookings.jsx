@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import BookingCard from "../components/BookingCard";
 import useAuth from "../hooks/useAuth";
 import useApiData from "../hooks/useApiData";
-import { cancelBooking, fetchMyBookings, updateBookingStatus } from "../api/bookingApi";
+import { cancelBooking, clearPastBookings, fetchMyBookings, updateBookingStatus } from "../api/bookingApi";
 import { getErrorMessage } from "../api/client";
 import { ACTIVE_STATUSES, todayString } from "../utils/format";
 
@@ -37,6 +37,15 @@ export default function MyBookings() {
 
   function handleStatusChange(id, status) {
     runAction(() => updateBookingStatus(id, status));
+  }
+
+  // Tidies this list only. The bookings are kept, and the other person still sees them.
+  function handleClear() {
+    const other = user.role === "trainer" ? "Your clients" : "Your trainers";
+    if (!window.confirm(`Clear ${past.length} past and cancelled bookings from your list? ${other} still see them.`)) {
+      return;
+    }
+    runAction(clearPastBookings);
   }
 
   const today = todayString();
@@ -97,6 +106,15 @@ export default function MyBookings() {
               onStatusChange={handleStatusChange}
             />
           ))}
+        </div>
+      )}
+
+      {!loading && !error && tab === "past" && past.length > 0 && (
+        <div className="clear-bookings">
+          <button type="button" className="btn btn-outline btn-danger" onClick={handleClear} disabled={busy}>
+            Clear past and cancelled
+          </button>
+          <p className="muted small">Removes them from your list only. Upcoming bookings are never cleared.</p>
         </div>
       )}
     </>

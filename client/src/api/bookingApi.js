@@ -31,3 +31,9 @@ export async function updateBookingStatus(id, status) {
   const res = await api.patch(`/bookings/${id}/status`, { status });
   return res.data.booking;
 }
+
+// Hides past and cancelled bookings from your own list (the other person still sees them)
+export async function clearPastBookings() {
+  const res = await api.patch("/bookings/clear-past");
+  return res.data.cleared;
+}
